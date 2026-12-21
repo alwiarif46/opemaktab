@@ -1,6 +1,7 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { pages } from '../content/home.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
+import { placementPage } from '../content/placement.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 const publicFiles = new URL('../public/', import.meta.url);
@@ -112,7 +113,8 @@ await cp(publicFiles, output, { recursive: true });
 for (const [language, copy] of Object.entries(pages)) {
   const localizedPages = [
     ['/', copy, homepage(language, copy)],
-    ['/join/', registration[language], registrationPage(language, registration[language], pathFor, escape)]
+    ['/join/', registration[language], registrationPage(language, registration[language], pathFor, escape)],
+    ['/placement-test/', ...placementPage(language, pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     const directory = new URL('.' + pathFor(language, path), output);
