@@ -13,7 +13,7 @@ export const quranClasses = {
       ['Short surahs', 'Memorise and revise with guidance.']
     ],
     related: 'More about the programme',
-    links: [['/how-it-works/', 'How live classes work'], ['/waiting-list/', 'How the waiting list works']]
+    links: [['/classes/noorani-qaida/', 'Noorani Qaida classes'], ['/how-it-works/', 'How live classes work'], ['/waiting-list/', 'How the waiting list works']]
   },
   ur: {
     title: 'بچوں کے لیے تجوید کے ساتھ مفت آن لائن قرآن کلاسیں | اوپن مکتب',
@@ -29,7 +29,7 @@ export const quranClasses = {
       ['چھوٹی سورتیں', 'رہنمائی کے ساتھ یاد کریں اور دہرائیں۔']
     ],
     related: 'پروگرام کے بارے میں مزید معلومات',
-    links: [['/how-it-works/', 'آن لائن کلاس کا طریقۂ کار'], ['/waiting-list/', 'انتظار کی فہرست کا طریقہ']]
+    links: [['/classes/noorani-qaida/', 'نورانی قاعدہ کلاسیں'], ['/how-it-works/', 'آن لائن کلاس کا طریقۂ کار'], ['/waiting-list/', 'انتظار کی فہرست کا طریقہ']]
   },
   hi: {
     title: 'बच्चों के लिए तजवीद के साथ मुफ़्त ऑनलाइन क़ुरआन कक्षाएँ | ओपन मकतब',
@@ -45,6 +45,6 @@ export const quranClasses = {
       ['छोटी सूरतें', 'मार्गदर्शन के साथ याद करें और दोहराएँ।']
     ],
     related: 'कार्यक्रम के बारे में अधिक जानकारी',
-    links: [['/how-it-works/', 'लाइव कक्षाएँ कैसे चलती हैं'], ['/waiting-list/', 'प्रतीक्षा सूची कैसे काम करती है']]
+    links: [['/classes/noorani-qaida/', 'नूरानी क़ायदा कक्षाएँ'], ['/how-it-works/', 'लाइव कक्षाएँ कैसे चलती हैं'], ['/waiting-list/', 'प्रतीक्षा सूची कैसे काम करती है']]
   }
 };
