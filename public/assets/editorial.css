@@ -99,3 +99,20 @@ html { scroll-padding-block-start: 24px; }
 @media (prefers-reduced-motion: reduce) {
   .button, .jump-link { transition: none; }
 }
+
+.maktab-intro { padding-block: 36px 25px; }
+.maktab-intro header { max-width: 705px; }
+.maktab-intro h1 { font-size: clamp(2.55rem, 5vw, 4.2rem); line-height: 1.12; }
+.maktab-intro .intro { max-width: 53ch; }
+.maktab-comparison { margin-block: 23px 18px; }
+.maktab-comparison h2, .maktab-references h2 { margin-block-end: 8px; font-size: 1.55rem; }
+.maktab-comparison table { width: 100%; border: 1px solid var(--panel-border); border-spacing: 0; border-radius: 10px; overflow: hidden; }
+.maktab-comparison :is(th, td) { padding: 10px; text-align: start; vertical-align: top; }
+.maktab-comparison thead { color: white; background: var(--maroon); }
+.maktab-comparison tbody th { background: var(--panel); width: 24%; }
+.maktab-comparison tbody tr + tr > * { border-block-start: 1px solid var(--panel-border); }
+.maktab-references ul { margin-block: 0; padding-inline-start: 20px; }
+@media (max-width: 500px) {
+  .maktab-comparison table { font-size: .9rem; }
+  .maktab-comparison :is(th, td) { padding: 8px; }
+}
