@@ -109,3 +109,7 @@ form .button:disabled { opacity: .65; cursor: wait; }
 form[data-placement] + [data-result] { margin-block-start: 20px; }
 
 [hidden] { display: none !important; }
+
+.information-page .reading-section:first-of-type { margin-block-start: 32px; }
+.information-page .reading-section { padding-block-end: 22px; }
+.information-page .reading-section h2 { margin-block-end: 7px; }

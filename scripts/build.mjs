@@ -3,6 +3,8 @@ import { pages } from '../content/home.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
 import { placementPage } from '../content/placement.mjs';
 import { waitingListPage } from '../content/waiting-list.mjs';
+import { howItWorks } from '../content/how-it-works.mjs';
+import { informationPage } from './information.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 const publicFiles = new URL('../public/', import.meta.url);
@@ -92,7 +94,7 @@ function page(language, path, copy, body) {
     <a class="brand" href="${pathFor(language)}"><span class="book-mark" aria-hidden="true"></span><span>Open Maktab</span></a>
     <nav class="site-nav" aria-label="${escape(home.navigation)}">
       ${link(sitePath + '#lessons', home.browse)}
-      ${link(sitePath + '#classes', home.classes)}
+      ${link(pathFor(language, '/how-it-works/'), home.how)}
       ${link(sitePath + '#safety', home.safety)}
     </nav>
     ${link(pathFor(language, '/join/'), home.join, 'button header-join')}
@@ -116,7 +118,8 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/', copy, homepage(language, copy)],
     ['/join/', registration[language], registrationPage(language, registration[language], pathFor, escape)],
     ['/placement-test/', ...placementPage(language, pathFor, escape)],
-    ['/waiting-list/', ...waitingListPage(language, pathFor, escape)]
+    ['/waiting-list/', ...waitingListPage(language, pathFor, escape)],
+    ['/how-it-works/', howItWorks[language], informationPage(language, howItWorks[language], pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     const directory = new URL('.' + pathFor(language, path), output);
