@@ -2,6 +2,7 @@ import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pages } from '../content/home.mjs';
 import { paragraphGuide } from './editorial.mjs';
+import { structuredData, writeSearchFiles } from './search.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 const publicFiles = new URL('../public/', import.meta.url);
@@ -83,6 +84,7 @@ function page(language, copy) {
   <link rel="alternate" hreflang="x-default" href="${origin}/">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">
+  <script type="application/ld+json">${structuredData('/', origin + pathFor(language), copy.title)}</script>
 </head>
 <body>
   ${link('#main', copy.skip, 'skip')}
@@ -114,4 +116,5 @@ for (const [language, copy] of Object.entries(pages)) {
   await mkdir(directory, { recursive: true });
   await writeFile(new URL('index.html', directory), page(language, copy));
 }
+await writeSearchFiles(output, Object.keys(languages).map((language) => origin + pathFor(language)));
 console.log('Built the English, Urdu and Hindi homepages in dist/.');
