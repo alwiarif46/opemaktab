@@ -1,6 +1,8 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { pages } from '../content/home.mjs';
 import { classesPage, classIndex } from '../content/classes.mjs';
+import { coursePage } from '../content/course-page.mjs';
+import { quranClasses } from '../content/quran-classes.mjs';
 import { paragraphGuide } from './editorial.mjs';
 import { structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
@@ -139,7 +141,8 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/contact/', contact[language], informationPage(language, contact[language], pathFor, escape)],
     ['/privacy/', privacy[language], informationPage(language, privacy[language], pathFor, escape)],
     ['/terms/', terms[language], informationPage(language, terms[language], pathFor, escape)],
-    ['/classes/', ...classesPage(language, pathFor, escape)]
+    ['/classes/', ...classesPage(language, pathFor, escape, ['quran'])],
+    ['/classes/quran/', ...coursePage(language, quranClasses[language], pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));
