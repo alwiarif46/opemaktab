@@ -1,5 +1,7 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { pages } from '../content/home.mjs';
+import { paragraphGuide } from './editorial.mjs';
+import { structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
 import { placementPage } from '../content/placement.mjs';
 import { waitingListPage } from '../content/waiting-list.mjs';
@@ -57,9 +59,9 @@ function homepage(language, copy) {
       </div>
     </section>
     <div class="wrap longform">
-      <aside class="contents" aria-label="${escape(copy.contents)}">
-        <strong>${escape(copy.contents)}</strong>
-        <ul>${[...copy.sections, { id: 'questions', title: copy.questions }].map(({ id, title }) => `<li>${link('#' + id, title)}</li>`).join('')}</ul>
+      <aside class="contents jump-menu" aria-label="${escape(copy.contents)}">
+        <h2>${escape(copy.contents)}</h2>
+        <ul class="jump-list">${[...copy.sections, { id: 'questions', title: copy.questions }].map(({ id, title }) => `<li><a href="#${id}" class="jump-link">${escape(title)}<span aria-hidden="true">↓</span></a></li>`).join('')}</ul>
       </aside>
       <div>
         ${copy.sections.map(section).join('')}
@@ -92,6 +94,8 @@ function page(language, path, copy, body) {
   ${Object.keys(languages).map((locale) => `<link rel="alternate" hreflang="${locale}" href="${origin + pathFor(locale, path)}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${origin + path}">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/editorial.css">
+  <script type="application/ld+json">${structuredData(path, origin + pathFor(language, path), copy.title)}</script>
 </head>
 <body>
   ${link('#main', home.skip, 'skip')}
@@ -104,7 +108,7 @@ function page(language, path, copy, body) {
     </nav>
     ${link(pathFor(language, '/join/'), home.join, 'button header-join')}
   </header>
-  <main id="main">${body}</main>
+  <main id="main">${body}${paragraphGuide(path, language, escape)}</main>
   <footer class="footer wrap">
     <div><strong>Open Maktab</strong><p>${escape(home.nonprofit)} · ${link(pathFor(language, '/why-free/'), whyFree[language].heading)}</p>${link(pathFor(language, '/contact/'), contact[language].heading)} · ${link(pathFor(language, '/privacy/'), privacy[language].heading)}</div>
     <nav class="language-nav" aria-label="${escape(home.languages)}">
@@ -118,6 +122,7 @@ function page(language, path, copy, body) {
 
 await rm(output, { recursive: true, force: true });
 await cp(publicFiles, output, { recursive: true });
+const indexedUrls = [];
 for (const [language, copy] of Object.entries(pages)) {
   const localizedPages = [
     ['/', copy, homepage(language, copy)],
@@ -131,9 +136,11 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/privacy/', privacy[language], informationPage(language, privacy[language], pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
+    if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));
     const directory = new URL('.' + pathFor(language, path), output);
     await mkdir(directory, { recursive: true });
     await writeFile(new URL('index.html', directory), page(language, path, metadata, body));
   }
 }
+await writeSearchFiles(output, indexedUrls);
 console.log('Built the English, Urdu and Hindi pages in dist/.');
