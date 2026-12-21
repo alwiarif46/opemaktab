@@ -16,6 +16,7 @@ export const registration = {
     labels: ['Child’s age', 'Class group', 'Teaching language', 'Reading level', 'Country', 'Time zone', 'Preferred local days and times', 'Parent or guardian’s name', 'Parent or guardian’s email'],
     options: [['Boy', 'Girl'], ['English', 'Urdu', 'Hindi', 'German'], ['New to Arabic letters', 'Recognises Arabic letters', 'Can read Arabic words', 'Can read a Quran ayah']],
     consent: 'I am the parent or guardian and agree that Open Maktab may use these details to contact me about placement and classes.',
+    privacyLink: 'Read the privacy notice',
     privacy: 'Please leave out your child’s name, photographs, identification and any medical details.',
     waiting: 'What happens next?',
     submit: 'Request a place',
@@ -34,6 +35,7 @@ export const registration = {
     labels: ['بچے کی عمر', 'کلاس کا گروپ', 'تدریس کی زبان', 'پڑھنے کی سطح', 'ملک', 'وقت کا علاقہ', 'مقامی وقت کے مطابق پسندیدہ دن اور اوقات', 'والد یا سرپرست کا نام', 'والد یا سرپرست کا ای میل'],
     options: [['لڑکا', 'لڑکی'], ['انگریزی', 'اردو', 'ہندی', 'جرمن'], ['عربی حروف سے واقف نہیں', 'عربی حروف پہچانتا ہے', 'عربی الفاظ پڑھ سکتا ہے', 'قرآن کی آیت پڑھ سکتا ہے']],
     consent: 'میں بچے کا والد، والدہ یا سرپرست ہوں اور اوپن مکتب کو اجازت دیتا ہوں کہ کلاس اور مناسب گروپ کے لیے ان معلومات کے ذریعے مجھ سے رابطہ کرے۔',
+    privacyLink: 'رازداری کا نوٹس پڑھیں',
     privacy: 'بچے کا نام، تصویر، شناختی دستاویز یا طبی معلومات درج نہ کریں۔',
     waiting: 'آگے کیا ہوگا؟',
     submit: 'جگہ کی درخواست دیں',
@@ -52,6 +54,7 @@ export const registration = {
     labels: ['बच्चे की उम्र', 'कक्षा का समूह', 'पढ़ाई की भाषा', 'पढ़ने का स्तर', 'देश', 'समय क्षेत्र', 'स्थानीय समय के अनुसार सुविधाजनक दिन और समय', 'माता-पिता या अभिभावक का नाम', 'माता-पिता या अभिभावक का ईमेल'],
     options: [['लड़का', 'लड़की'], ['अंग्रेज़ी', 'उर्दू', 'हिन्दी', 'जर्मन'], ['अरबी अक्षर सीखना शुरू कर रहा है', 'अरबी अक्षर पहचानता है', 'अरबी शब्द पढ़ सकता है', 'क़ुरआन की आयत पढ़ सकता है']],
     consent: 'मैं बच्चे का माता-पिता या अभिभावक हूँ और ओपन मकतब को स्तर और कक्षा के बारे में इन जानकारियों से मुझसे संपर्क करने की सहमति देता हूँ।',
+    privacyLink: 'गोपनीयता सूचना पढ़ें',
     privacy: 'कृपया बच्चे का नाम, तस्वीर, पहचान पत्र या स्वास्थ्य संबंधी जानकारी न दें।',
     waiting: 'आगे क्या होगा?',
     submit: 'जगह के लिए अनुरोध भेजें',
@@ -86,7 +89,7 @@ export function registrationPage(language, copy, pathFor, escape) {
         <label>${escape(copy.labels[7])}<input name="parentName" autocomplete="name" maxlength="100" required></label>
         <label>${escape(copy.labels[8])}<input type="email" name="parentEmail" autocomplete="email" maxlength="254" required></label>
       </div>
-      <p id="registration-privacy" class="form-note">${escape(copy.privacy)}</p>
+      <p id="registration-privacy" class="form-note">${escape(copy.privacy)} <a href="${pathFor(language, '/privacy/')}">${escape(copy.privacyLink)}</a></p>
       <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>${escape(copy.consent)}</span></label>
       <button class="button" type="submit">${escape(copy.submit)}</button>
       <p role="status" aria-live="polite" class="form-status"></p>
