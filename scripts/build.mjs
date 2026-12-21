@@ -1,6 +1,7 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pages } from '../content/home.mjs';
+import { paragraphGuide } from './editorial.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 const publicFiles = new URL('../public/', import.meta.url);
@@ -49,9 +50,9 @@ function homepage(language, copy) {
       </div>
     </section>
     <div class="wrap longform">
-      <aside class="contents" aria-label="${escape(copy.contents)}">
-        <strong>${escape(copy.contents)}</strong>
-        <ul>${[...copy.sections, { id: 'questions', title: copy.questions }].map(({ id, title }) => `<li>${link('#' + id, title)}</li>`).join('')}</ul>
+      <aside class="contents jump-menu" aria-label="${escape(copy.contents)}">
+        <h2>${escape(copy.contents)}</h2>
+        <ul class="jump-list">${[...copy.sections, { id: 'questions', title: copy.questions }].map(({ id, title }) => `<li><a href="#${id}" class="jump-link">${escape(title)}<span aria-hidden="true">↓</span></a></li>`).join('')}</ul>
       </aside>
       <div>
         ${copy.sections.map(section).join('')}
@@ -81,6 +82,7 @@ function page(language, copy) {
   ${Object.keys(languages).map((locale) => `<link rel="alternate" hreflang="${locale}" href="${origin + pathFor(locale)}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${origin}/">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/editorial.css">
 </head>
 <body>
   ${link('#main', copy.skip, 'skip')}
@@ -93,7 +95,7 @@ function page(language, copy) {
     </nav>
     ${link(pathFor(language, '/join/'), copy.join, 'button header-join')}
   </header>
-  <main id="main">${homepage(language, copy)}</main>
+  <main id="main">${homepage(language, copy)}${paragraphGuide('/', language, escape)}</main>
   <footer class="footer wrap">
     <div><strong>Open Maktab</strong><p>${escape(copy.nonprofit)}</p>${link('mailto:info@openmaktab.com', 'info@openmaktab.com')}</div>
     <nav class="language-nav" aria-label="${escape(copy.languages)}">
