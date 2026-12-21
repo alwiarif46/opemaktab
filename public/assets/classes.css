@@ -97,3 +97,16 @@
   .printable-practice :is(button, details) { display: none; }
   .printable-practice { break-inside: avoid; }
 }
+
+.worksheet-questions { display: grid; gap: 10px; margin-block: 11px; }
+.worksheet-questions > div { border-block-start: 1px solid var(--panel-border); padding-block-start: 8px; }
+.worksheet-questions > div > p { font-weight: 700; }
+.worksheet-space { display: none; }
+@media print {
+  .worksheet-space { display: block; height: 15mm; border-block-end: 1px solid #cdbeb1; }
+}
+
+.qaida-lesson .practice-letters { grid-template-columns: repeat(4,minmax(0,1fr)); }
+@media screen and (max-width: 540px) {
+  .qaida-lesson .practice-letters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

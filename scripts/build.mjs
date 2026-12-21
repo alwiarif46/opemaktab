@@ -9,6 +9,8 @@ import { sponsorship } from '../content/sponsorship.mjs';
 import { donationReports } from '../content/donation-reports.mjs';
 import { learnPage } from '../content/learn.mjs';
 import { learnQaidaPage } from '../content/learn-qaida.mjs';
+import { lessonPath, qaidaLessonPage } from '../content/qaida-lesson.mjs';
+import { qaidaLesson1 } from '../content/qaida-lesson-1.mjs';
 import { classesPage, classIndex } from '../content/classes.mjs';
 import { coursePage } from '../content/course-page.mjs';
 import { quranClasses } from '../content/quran-classes.mjs';
@@ -177,7 +179,8 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/donate/sponsor-a-class/', ...givingInformationPage(language, sponsorship[language], pathFor, escape)],
     ['/donate/where-it-goes/', ...givingInformationPage(language, donationReports[language], pathFor, escape)],
     ['/learn/', ...learnPage(language, pathFor, escape)],
-    ['/learn/noorani-qaida/', ...learnQaidaPage(language, pathFor, escape)]
+    ['/learn/noorani-qaida/', ...learnQaidaPage(language, pathFor, escape, [qaidaLesson1[language]])],
+    [lessonPath(1), ...qaidaLessonPage(1, language, qaidaLesson1, pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));
