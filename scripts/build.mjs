@@ -1,5 +1,6 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { pages } from '../content/home.mjs';
+import { classesPage, classIndex } from '../content/classes.mjs';
 import { paragraphGuide } from './editorial.mjs';
 import { structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
@@ -96,6 +97,7 @@ function page(language, path, copy, body) {
   <link rel="alternate" hreflang="x-default" href="${origin + path}">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">
+  ${path.startsWith('/classes/') ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
   <script type="application/ld+json">${structuredData(path, origin + pathFor(language, path), copy.title)}</script>
 </head>
 <body>
@@ -104,6 +106,7 @@ function page(language, path, copy, body) {
     <a class="brand" href="${pathFor(language)}"><span class="book-mark" aria-hidden="true"></span><span>Open Maktab</span></a>
     <nav class="site-nav" aria-label="${escape(home.navigation)}">
       ${link(sitePath + '#lessons', home.browse)}
+      ${link(pathFor(language, '/classes/'), classIndex[language].classes)}
       ${link(pathFor(language, '/how-it-works/'), home.how)}
       ${link(pathFor(language, '/child-safety/'), home.safety)}
     </nav>
@@ -135,7 +138,8 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/child-safety/', childSafety[language], informationPage(language, childSafety[language], pathFor, escape)],
     ['/contact/', contact[language], informationPage(language, contact[language], pathFor, escape)],
     ['/privacy/', privacy[language], informationPage(language, privacy[language], pathFor, escape)],
-    ['/terms/', terms[language], informationPage(language, terms[language], pathFor, escape)]
+    ['/terms/', terms[language], informationPage(language, terms[language], pathFor, escape)],
+    ['/classes/', ...classesPage(language, pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));

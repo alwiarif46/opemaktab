@@ -1,0 +1,24 @@
+.course-hero h1 { font-size: clamp(2.8rem, 5.65vw, 4.85rem); }
+.course-hero .intro { max-width: 42ch; }
+.course-launch { font-size: .92rem; margin-block-start: 17px; color: var(--muted); }
+.course-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; overflow: hidden; background: var(--panel-border); border: 1px solid var(--panel-border); border-radius: 12px; margin-block: 24px 0; }
+.course-facts div { background: var(--panel); padding: 14px 17px; }
+.course-facts dt { font-size: .84rem; font-weight: 700; color: var(--maroon); }
+.course-facts dd { margin: 0; font-weight: 700; }
+.class-tracks { padding-block: 31px; }
+.class-tracks h2, .finder-section h2 { font-size: clamp(1.65rem, 2.9vw, 2.25rem); }
+.class-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-block-start: 13px; }
+.class-card { background: #fffaf2; border: 1px solid var(--panel-border); border-radius: 12px; padding: 17px; }
+.class-card h3 { margin: 0 0 5px; font: 600 1.45rem/1.2 var(--heading); }
+.class-card p { color: var(--muted); }
+.finder-section { margin-block-end: 32px; padding: 22px; border: 1px solid #d5b6c1; border-radius: 13px; background: #f6eaec; }
+.finder-section > p { margin-block: 6px 15px; color: var(--muted); }
+.finder-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-block-end: 13px; }
+.finder-fields label { display: grid; gap: 5px; font-weight: 600; }
+.finder-fields select { min-width: 0; width: 100%; min-height: 46px; font: inherit; color: var(--ink); border: 1px solid #b58c9a; border-radius: 7px; padding: 6px 9px; background: white; }
+.finder-result { margin-block-start: 15px; background: white; border: 1px solid #d5b6c1; border-radius: 9px; padding: 12px 15px; }
+.finder-result a { font-weight: 700; }
+@media (max-width: 620px) {
+  .course-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .class-grid, .finder-fields { grid-template-columns: minmax(0, 1fr); }
+}
