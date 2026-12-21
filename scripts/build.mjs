@@ -12,6 +12,7 @@ import { learnQaidaPage } from '../content/learn-qaida.mjs';
 import { lessonPath, qaidaLessonPage } from '../content/qaida-lesson.mjs';
 import { qaidaLesson1 } from '../content/qaida-lesson-1.mjs';
 import { qaidaLesson2 } from '../content/qaida-lesson-2.mjs';
+import { qaidaLesson3 } from '../content/qaida-lesson-3.mjs';
 import { classesPage, classIndex } from '../content/classes.mjs';
 import { coursePage } from '../content/course-page.mjs';
 import { quranClasses } from '../content/quran-classes.mjs';
@@ -180,9 +181,10 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/donate/sponsor-a-class/', ...givingInformationPage(language, sponsorship[language], pathFor, escape)],
     ['/donate/where-it-goes/', ...givingInformationPage(language, donationReports[language], pathFor, escape)],
     ['/learn/', ...learnPage(language, pathFor, escape)],
-    ['/learn/noorani-qaida/', ...learnQaidaPage(language, pathFor, escape, [qaidaLesson1[language], qaidaLesson2[language]])],
+    ['/learn/noorani-qaida/', ...learnQaidaPage(language, pathFor, escape, [qaidaLesson1[language], qaidaLesson2[language], qaidaLesson3[language]])],
     [lessonPath(1), ...qaidaLessonPage(1, language, qaidaLesson1, pathFor, escape, true)],
-    [lessonPath(2), ...qaidaLessonPage(2, language, qaidaLesson2, pathFor, escape)]
+    [lessonPath(2), ...qaidaLessonPage(2, language, qaidaLesson2, pathFor, escape, true)],
+    [lessonPath(3), ...qaidaLessonPage(3, language, qaidaLesson3, pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));
