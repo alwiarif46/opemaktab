@@ -62,18 +62,37 @@ export const registration = {
     success: 'हमें आपका अनुरोध मिल गया है। उपयुक्त समूह की पुष्टि ईमेल से होने तक जगह तय नहीं हुई है।',
     invalid: 'फ़ॉर्म जाँचकर फिर कोशिश करें।',
     unavailable: 'पंजीकरण अभी उपलब्ध नहीं है। अनुरोध जमा नहीं हुआ। कृपया बाद में फिर कोशिश करें।'
+  },
+  de: {
+    title: 'Für einen kostenlosen Korankurs anmelden | Open Maktab',
+    description: 'Eltern und Erziehungsberechtigte können für Kinder von 4 bis 16 Jahren einen Kursplatz anfragen.',
+    heading: 'Einen Kursplatz anfragen',
+    intro: 'Bitte füllen Sie das Formular als Elternteil oder erziehungsberechtigte Person für jeweils ein Kind aus. Wir verwenden die Angaben für die Einstufung und zur Suche nach einer passenden Gruppe.',
+    notice: 'Englisch- und urdusprachige Gruppen sind ab 15. Januar 2027 geplant. Deutschsprachige Gruppen öffnen, wenn genügend passende Kinder warten.',
+    select: 'Bitte auswählen', placement: 'Lesestufe prüfen (auf Englisch)',
+    labels: ['Alter des Kindes', 'Kursgruppe', 'Gewünschte Unterrichtssprache', 'Lesestufe', 'Land', 'Zeitzone', 'Verfügbare Tage und Zeiten (Ortszeit)', 'Name des Elternteils oder der erziehungsberechtigten Person', 'E-Mail der erziehungsberechtigten Person'],
+    options: [['Junge', 'Mädchen'], ['Englisch', 'Urdu', 'Hindi', 'Deutsch'], ['Beginnt mit arabischen Buchstaben', 'Erkennt arabische Buchstaben', 'Kann arabische Wörter lesen', 'Kann einen Koranvers lesen']],
+    consent: 'Ich bin ein Elternteil oder eine erziehungsberechtigte Person und stimme zu, dass Open Maktab diese Angaben für Rückfragen zur Einstufung und zum Unterricht verwendet.',
+    privacy: 'Bitte nennen Sie keinen Namen des Kindes und senden Sie keine Fotos, Ausweise oder Gesundheitsdaten.',
+    privacyLink: 'Datenschutzhinweis lesen (auf Englisch)',
+    waiting: 'So funktioniert die Warteliste (auf Englisch)',
+    submit: 'Anfrage senden',
+    sending: 'Ihre Anfrage wird gesendet …',
+    success: 'Wir haben Ihre Anfrage erhalten. Ein Platz ist erst sicher, wenn wir eine passende Gruppe per E-Mail bestätigen.',
+    invalid: 'Bitte prüfen Sie Ihre Angaben und versuchen Sie es erneut.',
+    unavailable: 'Die Anmeldung ist derzeit nicht verfügbar. Ihre Anfrage wurde nicht gespeichert.'
   }
 };
 
-export function registrationPage(language, copy, pathFor, escape) {
+export function registrationPage(language, copy, pathFor, escape, { headingLevel = 1, id } = {}) {
   const select = ([name, values], index) => `<label>${escape(copy.labels[index])}
     <select name="${name}" required>
       <option value="">${escape(copy.select)}</option>
       ${values.map((value, i) => `<option value="${value}">${escape(index === 0 ? value : copy.options[index - 1][i])}</option>`).join('')}
     </select>
   </label>`;
-  return `<section class="form-page wrap">
-    <h1>${escape(copy.heading)}</h1>
+  return `<section class="form-page wrap"${id ? ` id="${escape(id)}"` : ''}>
+    <h${headingLevel}>${escape(copy.heading)}</h${headingLevel}>
     <p>${escape(copy.intro)}</p>
     <p>${escape(copy.notice)}</p>
     <p><a href="${pathFor(language, '/placement-test/')}">${escape(copy.placement)}</a></p>

@@ -14,6 +14,7 @@ import { teacherApplicationPage } from '../content/teacher-application.mjs';
 import { about, aboutPage } from '../content/about.mjs';
 import { maktab, maktabPage } from '../content/maktab.mjs';
 import { faq, faqPage } from '../content/faq.mjs';
+import { germanLanding, germanPath } from '../content/german-landing.mjs';
 import { paragraphGuide } from './editorial.mjs';
 import { structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
@@ -132,6 +133,7 @@ function page(language, path, copy, body) {
     <nav class="language-nav" aria-label="${escape(home.languages)}">
       ${Object.entries(languages).map(([locale, { name }]) => `<a href="${pathFor(locale, path)}" lang="${locale}" hreflang="${locale}"${locale === language ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
     </nav>
+    ${path === '/' ? '<a href="/de/" lang="de">Deutsch</a>' : ''}
   </footer>
 </body>
 </html>
@@ -174,5 +176,9 @@ for (const [language, copy] of Object.entries(pages)) {
     await writeFile(new URL('index.html', directory), page(language, path, metadata, body));
   }
 }
+const germanDirectory = new URL('.' + germanPath, output);
+await mkdir(germanDirectory, { recursive: true });
+await writeFile(new URL('index.html', germanDirectory), germanLanding(origin, paragraphGuide, structuredData, escape));
+indexedUrls.push(origin + germanPath);
 await writeSearchFiles(output, indexedUrls);
 console.log('Built the English, Urdu and Hindi pages in dist/.');
