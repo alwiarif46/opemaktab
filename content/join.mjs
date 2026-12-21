@@ -12,7 +12,7 @@ export const registration = {
     heading: 'Join a free class',
     intro: 'A parent or guardian should fill in this form for one child at a time. We use the details to arrange a short placement call and look for a suitable group.',
     notice: 'English and Urdu classes are scheduled to start on 15 January 2027, with places for up to 100 children. Hindi and German groups open when enough children are waiting.',
-    select: 'Choose an option',
+    select: 'Choose an option', placement: 'Try the free reading level check',
     labels: ['Child’s age', 'Class group', 'Teaching language', 'Reading level', 'Country', 'Time zone', 'Preferred local days and times', 'Parent or guardian’s name', 'Parent or guardian’s email'],
     options: [['Boy', 'Girl'], ['English', 'Urdu', 'Hindi', 'German'], ['New to Arabic letters', 'Recognises Arabic letters', 'Can read Arabic words', 'Can read a Quran ayah']],
     consent: 'I am the parent or guardian and agree that Open Maktab may use these details to contact me about placement and classes.',
@@ -29,7 +29,7 @@ export const registration = {
     heading: 'مفت کلاس میں شامل ہوں',
     intro: 'والدین یا سرپرست ایک وقت میں ایک بچے کے لیے فارم بھریں۔ ہم ان معلومات سے ایک مختصر تعارفی کال کا انتظام کرتے ہیں اور مناسب گروپ تلاش کرتے ہیں۔',
     notice: 'انگریزی اور اردو کلاسیں ۱۵ جنوری ۲۰۲۷ سے شروع کرنے کا منصوبہ ہے۔ آغاز میں زیادہ سے زیادہ ۱۰۰ بچوں کے لیے جگہ ہے۔ ہندی اور جرمن گروپ کافی بچوں کے انتظار میں ہونے پر شروع ہوں گے۔',
-    select: 'ایک جواب منتخب کریں',
+    select: 'ایک جواب منتخب کریں', placement: 'پڑھنے کی سطح کا مفت جائزہ لیں',
     labels: ['بچے کی عمر', 'کلاس کا گروپ', 'تدریس کی زبان', 'پڑھنے کی سطح', 'ملک', 'وقت کا علاقہ', 'مقامی وقت کے مطابق پسندیدہ دن اور اوقات', 'والد یا سرپرست کا نام', 'والد یا سرپرست کا ای میل'],
     options: [['لڑکا', 'لڑکی'], ['انگریزی', 'اردو', 'ہندی', 'جرمن'], ['عربی حروف سے واقف نہیں', 'عربی حروف پہچانتا ہے', 'عربی الفاظ پڑھ سکتا ہے', 'قرآن کی آیت پڑھ سکتا ہے']],
     consent: 'میں بچے کا والد، والدہ یا سرپرست ہوں اور اوپن مکتب کو اجازت دیتا ہوں کہ کلاس اور مناسب گروپ کے لیے ان معلومات کے ذریعے مجھ سے رابطہ کرے۔',
@@ -46,7 +46,7 @@ export const registration = {
     heading: 'मुफ़्त कक्षा में जुड़ें',
     intro: 'माता-पिता या अभिभावक एक बार में एक बच्चे के लिए फ़ॉर्म भरें। इन जानकारियों से हम एक छोटी कॉल तय करते हैं और बच्चे के लिए सही समूह ढूँढते हैं।',
     notice: 'अंग्रेज़ी और उर्दू की कक्षाएँ 15 जनवरी 2027 से शुरू करने की योजना है। शुरुआत में अधिकतम 100 बच्चों के लिए जगह है। पर्याप्त बच्चे प्रतीक्षा में हों तो हिन्दी और जर्मन के समूह शुरू होंगे।',
-    select: 'एक विकल्प चुनें',
+    select: 'एक विकल्प चुनें', placement: 'पढ़ने के स्तर की मुफ़्त जाँच करें',
     labels: ['बच्चे की उम्र', 'कक्षा का समूह', 'पढ़ाई की भाषा', 'पढ़ने का स्तर', 'देश', 'समय क्षेत्र', 'स्थानीय समय के अनुसार सुविधाजनक दिन और समय', 'माता-पिता या अभिभावक का नाम', 'माता-पिता या अभिभावक का ईमेल'],
     options: [['लड़का', 'लड़की'], ['अंग्रेज़ी', 'उर्दू', 'हिन्दी', 'जर्मन'], ['अरबी अक्षर सीखना शुरू कर रहा है', 'अरबी अक्षर पहचानता है', 'अरबी शब्द पढ़ सकता है', 'क़ुरआन की आयत पढ़ सकता है']],
     consent: 'मैं बच्चे का माता-पिता या अभिभावक हूँ और ओपन मकतब को स्तर और कक्षा के बारे में इन जानकारियों से मुझसे संपर्क करने की सहमति देता हूँ।',
@@ -70,6 +70,7 @@ export function registrationPage(language, copy, pathFor, escape) {
     <h1>${escape(copy.heading)}</h1>
     <p>${escape(copy.intro)}</p>
     <p>${escape(copy.notice)}</p>
+    <p><a href="${pathFor(language, '/placement-test/')}">${escape(copy.placement)}</a></p>
     <form method="post" action="/api/registration" data-registration
       data-sending="${escape(copy.sending)}" data-success="${escape(copy.success)}"
       data-invalid="${escape(copy.invalid)}" data-unavailable="${escape(copy.unavailable)}">
