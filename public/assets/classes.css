@@ -81,3 +81,6 @@
 .giving-options input:focus-visible + span { outline: 2px solid var(--maroon); outline-offset: 2px; }
 .giving-custom input { display: block; max-width: 100%; margin-block-start: 4px; font: inherit; padding: 5px; }
 .giving-result { min-height: 2.5em; margin-block-start: 10px; }
+
+.learn-card .actions { margin-block-start: 12px; }
+.learn-card .actions .text-link { min-height: 44px; }
