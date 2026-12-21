@@ -8,6 +8,7 @@ import { whyFree } from '../content/why-free.mjs';
 import { childSafety } from '../content/child-safety.mjs';
 import { contact } from '../content/contact.mjs';
 import { privacy } from '../content/privacy.mjs';
+import { terms } from '../content/terms.mjs';
 import { informationPage } from './information.mjs';
 
 const output = new URL('../dist/', import.meta.url);
@@ -106,7 +107,7 @@ function page(language, path, copy, body) {
   </header>
   <main id="main">${body}</main>
   <footer class="footer wrap">
-    <div><strong>Open Maktab</strong><p>${escape(home.nonprofit)} · ${link(pathFor(language, '/why-free/'), whyFree[language].heading)}</p>${link(pathFor(language, '/contact/'), contact[language].heading)} · ${link(pathFor(language, '/privacy/'), privacy[language].heading)}</div>
+    <div><strong>Open Maktab</strong><p>${escape(home.nonprofit)} · ${link(pathFor(language, '/why-free/'), whyFree[language].heading)}</p>${link(pathFor(language, '/contact/'), contact[language].heading)} · ${link(pathFor(language, '/privacy/'), privacy[language].heading)} · ${link(pathFor(language, '/terms/'), terms[language].heading)}</div>
     <nav class="language-nav" aria-label="${escape(home.languages)}">
       ${Object.entries(languages).map(([locale, { name }]) => `<a href="${pathFor(locale, path)}" lang="${locale}" hreflang="${locale}"${locale === language ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
     </nav>
@@ -128,7 +129,8 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/why-free/', whyFree[language], informationPage(language, whyFree[language], pathFor, escape)],
     ['/child-safety/', childSafety[language], informationPage(language, childSafety[language], pathFor, escape)],
     ['/contact/', contact[language], informationPage(language, contact[language], pathFor, escape)],
-    ['/privacy/', privacy[language], informationPage(language, privacy[language], pathFor, escape)]
+    ['/privacy/', privacy[language], informationPage(language, privacy[language], pathFor, escape)],
+    ['/terms/', terms[language], informationPage(language, terms[language], pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     const directory = new URL('.' + pathFor(language, path), output);
