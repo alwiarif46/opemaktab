@@ -73,10 +73,10 @@ export const classIndex = {
   }
 };
 
-export function classesPage(language, pathFor, escape) {
+export function classesPage(language, pathFor, escape, linkedTracks) {
   const copy = classIndex[language];
   const tracks = copy.tracks.map(([slug, title, description]) => `<article id="${slug}" class="class-card">
-    <h3>${escape(title)}</h3><p>${escape(description)}</p>
+    <h3>${linkedTracks.includes(slug) ? `<a href="${pathFor(language, '/classes/' + slug + '/')}">${escape(title)}</a>` : escape(title)}</h3><p>${escape(description)}</p>
   </article>`).join('');
   return [copy, `<section class="hero wrap course-hero">
     <div>
