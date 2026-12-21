@@ -4,6 +4,7 @@ import { stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openRegistrationStore, receiveRegistration } from './registration.mjs';
+import { openTeacherApplicationStore, receiveTeacherApplication } from './teacher-applications.mjs';
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
 const port = Number(process.env.PORT ?? 3000);
@@ -11,7 +12,16 @@ const siteOrigin = process.env.REGISTRATION_ORIGIN;
 if (process.env.REGISTRATION_DB && !siteOrigin) {
   throw new Error('Set REGISTRATION_ORIGIN before enabling registration storage.');
 }
+const teacherOrigin = process.env.TEACHER_APPLICATION_ORIGIN;
+if (process.env.TEACHER_APPLICATION_DB && !teacherOrigin) {
+  throw new Error('Set TEACHER_APPLICATION_ORIGIN before enabling teacher application storage.');
+}
 const store = openRegistrationStore(process.env.REGISTRATION_DB, dist);
+const teacherStore = openTeacherApplicationStore(process.env.TEACHER_APPLICATION_DB, dist);
+const applications = new Map([
+  ['/api/registration', [receiveRegistration, { store, siteOrigin }]],
+  ['/api/teacher-application', [receiveTeacherApplication, { store: teacherStore, siteOrigin: teacherOrigin }]]
+]);
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -32,9 +42,10 @@ createServer(async (req, res) => {
     return;
   }
 
-  if (req.method === 'POST' && path === '/api/registration') {
+  if (req.method === 'POST' && applications.has(path)) {
+    const [receive, options] = applications.get(path);
     try {
-      await receiveRegistration(req, res, { store, siteOrigin });
+      await receive(req, res, options);
     } catch {
       if (!res.headersSent) res.writeHead(500).end();
     }

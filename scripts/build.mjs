@@ -10,6 +10,7 @@ import { syllabusPage } from '../content/syllabus.mjs';
 import { timetablePage } from '../content/timetable.mjs';
 import { teachersPage } from '../content/teachers.mjs';
 import { teach, teachPage } from '../content/teach.mjs';
+import { teacherApplicationPage } from '../content/teacher-application.mjs';
 import { paragraphGuide } from './editorial.mjs';
 import { structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
@@ -157,7 +158,8 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/syllabus/', ...syllabusPage(language, pathFor, escape)],
     ['/timetable/', ...timetablePage(language, pathFor, escape)],
     ['/teachers/', ...teachersPage(language, pathFor, escape)],
-    ['/teach/', ...teachPage(language, pathFor, escape)]
+    ['/teach/', ...teachPage(language, pathFor, escape)],
+    ['/teach/apply/', ...teacherApplicationPage(language, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));
