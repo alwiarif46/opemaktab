@@ -7,6 +7,7 @@ import { donationThankYou } from '../content/donation-thank-you.mjs';
 import { sponsorship } from '../content/sponsorship.mjs';
 import { donationReports } from '../content/donation-reports.mjs';
 import { learnPage } from '../content/learn.mjs';
+import { learnQaidaPage } from '../content/learn-qaida.mjs';
 import { classesPage, classIndex } from '../content/classes.mjs';
 import { coursePage } from '../content/course-page.mjs';
 import { quranClasses } from '../content/quran-classes.mjs';
@@ -117,7 +118,7 @@ function page(language, path, copy, body) {
   <link rel="alternate" hreflang="x-default" href="${origin + path}">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">
-  ${(path.startsWith('/classes/') || path.startsWith('/donate/') || ['/timetable/', '/teachers/', '/teach/', '/about/', '/refunds/', '/learn/'].includes(path)) ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
+  ${(path.startsWith('/classes/') || path.startsWith('/donate/') || path.startsWith('/learn/') || ['/timetable/', '/teachers/', '/teach/', '/about/', '/refunds/', '/learn/'].includes(path)) ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
   ${path === '/syllabus/' ? '<link rel="stylesheet" href="/assets/syllabus.css">' : ''}
   <script type="application/ld+json">${structuredData(path, origin + pathFor(language, path), copy.title)}</script>
 </head>
@@ -180,7 +181,8 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/donate/thank-you/', ...givingInformationPage(language, donationThankYou[language], pathFor, escape)],
     ['/donate/sponsor-a-class/', ...givingInformationPage(language, sponsorship[language], pathFor, escape)],
     ['/donate/where-it-goes/', ...givingInformationPage(language, donationReports[language], pathFor, escape)],
-    ['/learn/', ...learnPage(language, pathFor, escape)]
+    ['/learn/', ...learnPage(language, pathFor, escape)],
+    ['/learn/noorani-qaida/', ...learnQaidaPage(language, pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));
