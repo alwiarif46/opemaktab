@@ -48,7 +48,7 @@ export function teachersPage(language, pathFor, escape) {
       <p>${escape(copy.availability)}</p>
       <div class="actions">
         <a class="button" href="${pathFor(language, '/child-safety/')}">${escape(copy.safety)}</a>
-        <a class="text-link" href="${pathFor(language, '/contact/')}">${escape(copy.contact)}</a>
+        <a class="text-link" href="${pathFor(language, '/teach/')}">${escape(copy.contact)}</a>
       </div>
     </section>
   </section>`];
