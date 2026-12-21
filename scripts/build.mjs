@@ -1,6 +1,6 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
 import { pages } from '../content/home.mjs';
+import { registration, registrationPage } from '../content/join.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 const publicFiles = new URL('../public/', import.meta.url);
@@ -68,7 +68,9 @@ function homepage(language, copy) {
     </div>`;
 }
 
-function page(language, copy) {
+function page(language, path, copy, body) {
+  const home = pages[language];
+  const sitePath = pathFor(language);
   const { direction } = languages[language];
   return `<!doctype html>
 <html lang="${language}" dir="${direction}">
@@ -77,27 +79,27 @@ function page(language, copy) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escape(copy.title)}</title>
   <meta name="description" content="${escape(copy.description)}">
-  <link rel="canonical" href="${origin + pathFor(language)}">
-  ${Object.keys(languages).map((locale) => `<link rel="alternate" hreflang="${locale}" href="${origin + pathFor(locale)}">`).join('\n  ')}
-  <link rel="alternate" hreflang="x-default" href="${origin}/">
+  <link rel="canonical" href="${origin + pathFor(language, path)}">
+  ${Object.keys(languages).map((locale) => `<link rel="alternate" hreflang="${locale}" href="${origin + pathFor(locale, path)}">`).join('\n  ')}
+  <link rel="alternate" hreflang="x-default" href="${origin + path}">
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-  ${link('#main', copy.skip, 'skip')}
+  ${link('#main', home.skip, 'skip')}
   <header class="site-header wrap">
     <a class="brand" href="${pathFor(language)}"><span class="book-mark" aria-hidden="true"></span><span>Open Maktab</span></a>
-    <nav class="site-nav" aria-label="${escape(copy.navigation)}">
-      ${link('#lessons', copy.browse)}
-      ${link('#classes', copy.classes)}
-      ${link('#safety', copy.safety)}
+    <nav class="site-nav" aria-label="${escape(home.navigation)}">
+      ${link(sitePath + '#lessons', home.browse)}
+      ${link(sitePath + '#classes', home.classes)}
+      ${link(sitePath + '#safety', home.safety)}
     </nav>
-    ${link(pathFor(language, '/join/'), copy.join, 'button header-join')}
+    ${link(pathFor(language, '/join/'), home.join, 'button header-join')}
   </header>
-  <main id="main">${homepage(language, copy)}</main>
+  <main id="main">${body}</main>
   <footer class="footer wrap">
-    <div><strong>Open Maktab</strong><p>${escape(copy.nonprofit)}</p>${link('mailto:info@openmaktab.com', 'info@openmaktab.com')}</div>
-    <nav class="language-nav" aria-label="${escape(copy.languages)}">
-      ${Object.entries(languages).map(([locale, { name }]) => `<a href="${pathFor(locale)}" lang="${locale}" hreflang="${locale}"${locale === language ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
+    <div><strong>Open Maktab</strong><p>${escape(home.nonprofit)}</p>${link('mailto:info@openmaktab.com', 'info@openmaktab.com')}</div>
+    <nav class="language-nav" aria-label="${escape(home.languages)}">
+      ${Object.entries(languages).map(([locale, { name }]) => `<a href="${pathFor(locale, path)}" lang="${locale}" hreflang="${locale}"${locale === language ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
     </nav>
   </footer>
 </body>
@@ -108,8 +110,14 @@ function page(language, copy) {
 await rm(output, { recursive: true, force: true });
 await cp(publicFiles, output, { recursive: true });
 for (const [language, copy] of Object.entries(pages)) {
-  const directory = new URL('.' + pathFor(language), output);
-  await mkdir(directory, { recursive: true });
-  await writeFile(new URL('index.html', directory), page(language, copy));
+  const localizedPages = [
+    ['/', copy, homepage(language, copy)],
+    ['/join/', registration[language], registrationPage(language, registration[language], pathFor, escape)]
+  ];
+  for (const [path, metadata, body] of localizedPages) {
+    const directory = new URL('.' + pathFor(language, path), output);
+    await mkdir(directory, { recursive: true });
+    await writeFile(new URL('index.html', directory), page(language, path, metadata, body));
+  }
 }
-console.log('Built the English, Urdu and Hindi homepages in dist/.');
+console.log('Built the English, Urdu and Hindi pages in dist/.');
