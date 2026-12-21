@@ -17,6 +17,7 @@ export const registration = {
     options: [['Boy', 'Girl'], ['English', 'Urdu', 'Hindi', 'German'], ['New to Arabic letters', 'Recognises Arabic letters', 'Can read Arabic words', 'Can read a Quran ayah']],
     consent: 'I am the parent or guardian and agree that Open Maktab may use these details to contact me about placement and classes.',
     privacy: 'Please leave out your child’s name, photographs, identification and any medical details.',
+    waiting: 'What happens next?',
     submit: 'Request a place',
     sending: 'Sending your request…',
     success: 'We received your request. Your child’s place is pending until we confirm a suitable group by email.',
@@ -34,6 +35,7 @@ export const registration = {
     options: [['لڑکا', 'لڑکی'], ['انگریزی', 'اردو', 'ہندی', 'جرمن'], ['عربی حروف سے واقف نہیں', 'عربی حروف پہچانتا ہے', 'عربی الفاظ پڑھ سکتا ہے', 'قرآن کی آیت پڑھ سکتا ہے']],
     consent: 'میں بچے کا والد، والدہ یا سرپرست ہوں اور اوپن مکتب کو اجازت دیتا ہوں کہ کلاس اور مناسب گروپ کے لیے ان معلومات کے ذریعے مجھ سے رابطہ کرے۔',
     privacy: 'بچے کا نام، تصویر، شناختی دستاویز یا طبی معلومات درج نہ کریں۔',
+    waiting: 'آگے کیا ہوگا؟',
     submit: 'جگہ کی درخواست دیں',
     sending: 'درخواست بھیجی جا رہی ہے…',
     success: 'ہمیں آپ کی درخواست مل گئی ہے۔ مناسب گروپ کی تصدیق ہونے تک بچے کی جگہ زیرِ انتظار ہے۔ ہم ای میل سے اطلاع دیں گے۔',
@@ -51,6 +53,7 @@ export const registration = {
     options: [['लड़का', 'लड़की'], ['अंग्रेज़ी', 'उर्दू', 'हिन्दी', 'जर्मन'], ['अरबी अक्षर सीखना शुरू कर रहा है', 'अरबी अक्षर पहचानता है', 'अरबी शब्द पढ़ सकता है', 'क़ुरआन की आयत पढ़ सकता है']],
     consent: 'मैं बच्चे का माता-पिता या अभिभावक हूँ और ओपन मकतब को स्तर और कक्षा के बारे में इन जानकारियों से मुझसे संपर्क करने की सहमति देता हूँ।',
     privacy: 'कृपया बच्चे का नाम, तस्वीर, पहचान पत्र या स्वास्थ्य संबंधी जानकारी न दें।',
+    waiting: 'आगे क्या होगा?',
     submit: 'जगह के लिए अनुरोध भेजें',
     sending: 'अनुरोध भेजा जा रहा है…',
     success: 'हमें आपका अनुरोध मिल गया है। उपयुक्त समूह की पुष्टि ईमेल से होने तक जगह तय नहीं हुई है।',
@@ -87,6 +90,7 @@ export function registrationPage(language, copy, pathFor, escape) {
       <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>${escape(copy.consent)}</span></label>
       <button class="button" type="submit">${escape(copy.submit)}</button>
       <p role="status" aria-live="polite" class="form-status"></p>
+      <a class="text-link" href="${pathFor(language, '/waiting-list/')}" data-waiting hidden>${escape(copy.waiting)}</a>
     </form>
     <script type="module" src="/assets/registration.mjs"></script>
   </section>`;

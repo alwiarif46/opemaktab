@@ -4,6 +4,7 @@ import { paragraphGuide } from './editorial.mjs';
 import { structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
 import { placementPage } from '../content/placement.mjs';
+import { waitingListPage } from '../content/waiting-list.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 const publicFiles = new URL('../public/', import.meta.url);
@@ -119,7 +120,8 @@ for (const [language, copy] of Object.entries(pages)) {
   const localizedPages = [
     ['/', copy, homepage(language, copy)],
     ['/join/', registration[language], registrationPage(language, registration[language], pathFor, escape)],
-    ['/placement-test/', ...placementPage(language, pathFor, escape)]
+    ['/placement-test/', ...placementPage(language, pathFor, escape)],
+    ['/waiting-list/', ...waitingListPage(language, pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));
