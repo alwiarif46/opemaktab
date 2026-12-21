@@ -107,3 +107,5 @@ form .button:disabled { opacity: .65; cursor: wait; }
 .reading-sample { margin-block: 12px; padding: 12px; border: 1px solid var(--line); text-align: center; font: 600 2.6rem/1.6 'Noto Naskh Arabic', serif; }
 .restart { background: transparent; border: 0; text-decoration: underline; cursor: pointer; padding: 12px; }
 form[data-placement] + [data-result] { margin-block-start: 20px; }
+
+[hidden] { display: none !important; }

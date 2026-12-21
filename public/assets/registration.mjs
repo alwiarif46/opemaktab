@@ -1,5 +1,6 @@
 const form = document.querySelector('[data-registration]');
 const status = form.querySelector('[role="status"]');
+const waiting = form.querySelector('[data-waiting]');
 const submit = form.querySelector('button[type="submit"]');
 let requestId;
 form.addEventListener('input', () => { requestId = undefined; });
@@ -17,6 +18,7 @@ try {
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   submit.disabled = true;
+  waiting.hidden = true;
   status.textContent = form.dataset.sending;
   try {
     const body = new URLSearchParams(new FormData(form));
@@ -29,6 +31,7 @@ form.addEventListener('submit', async (event) => {
     });
     if (result.status === 201) {
       status.textContent = form.dataset.success;
+      waiting.hidden = false;
       form.reset();
       requestId = undefined;
     } else {
