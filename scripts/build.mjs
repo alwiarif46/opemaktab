@@ -7,6 +7,7 @@ import { placementPage } from '../content/placement.mjs';
 import { waitingListPage } from '../content/waiting-list.mjs';
 import { howItWorks } from '../content/how-it-works.mjs';
 import { whyFree } from '../content/why-free.mjs';
+import { childSafety } from '../content/child-safety.mjs';
 import { informationPage } from './information.mjs';
 
 const output = new URL('../dist/', import.meta.url);
@@ -100,7 +101,7 @@ function page(language, path, copy, body) {
     <nav class="site-nav" aria-label="${escape(home.navigation)}">
       ${link(sitePath + '#lessons', home.browse)}
       ${link(pathFor(language, '/how-it-works/'), home.how)}
-      ${link(sitePath + '#safety', home.safety)}
+      ${link(pathFor(language, '/child-safety/'), home.safety)}
     </nav>
     ${link(pathFor(language, '/join/'), home.join, 'button header-join')}
   </header>
@@ -126,7 +127,8 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/placement-test/', ...placementPage(language, pathFor, escape)],
     ['/waiting-list/', ...waitingListPage(language, pathFor, escape)],
     ['/how-it-works/', howItWorks[language], informationPage(language, howItWorks[language], pathFor, escape)],
-    ['/why-free/', whyFree[language], informationPage(language, whyFree[language], pathFor, escape)]
+    ['/why-free/', whyFree[language], informationPage(language, whyFree[language], pathFor, escape)],
+    ['/child-safety/', childSafety[language], informationPage(language, childSafety[language], pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));
