@@ -6,6 +6,15 @@ const navigation = {
 
 export function coursePage(language, copy, pathFor, escape) {
   const nav = navigation[language];
+  const exercise = copy.exercise ? `<section class="wrap course-exercise">
+    <h2>${escape(copy.exercise[0])}</h2>
+    <p>${escape(copy.exercise[1])}</p>
+    <div class="exercise-letters" dir="ltr" lang="ar">
+      <span>ب</span>
+      <ol><li>ت</li><li>ب</li><li>ث</li></ol>
+    </div>
+    <details><summary>${escape(copy.exercise[2])}</summary><p>${escape(copy.exercise[3])}</p></details>
+  </section>` : '';
   return [copy, `<section class="wrap course-detail">
     <div class="course-detail-copy">
       <nav aria-label="${escape(nav.classes)}"><a href="${pathFor(language, '/classes/')}">${escape(nav.classes)}</a></nav>
@@ -27,5 +36,5 @@ export function coursePage(language, copy, pathFor, escape) {
   <nav class="wrap course-links" aria-label="${escape(copy.related)}">
     ${copy.links.map(([path, label]) => `<a class="jump-link" href="${pathFor(language, path)}">${escape(label)}<span aria-hidden="true">↗</span></a>`).join('')}
     <a class="jump-link" href="${pathFor(language, '/child-safety/')}">${escape(nav.safety)}<span aria-hidden="true">↗</span></a>
-  </nav>`];
+  </nav>${exercise}`];
 }
