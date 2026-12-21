@@ -1,4 +1,5 @@
 import { registration, registrationPage } from './join.mjs';
+import { siteFooter } from './site-footer.mjs';
 
 export const germanPath = '/de/';
 export const germanTitle = 'Kostenloser Online-Koranunterricht für Kinder | Open Maktab';
@@ -50,12 +51,7 @@ export function germanLanding(origin, guide, structuredData, escape) {
     ${registrationPage('de', registration.de, (_language, path) => path ?? germanPath, escape, { headingLevel: 2, id: 'anmelden' })}
     ${guide('/german/', 'de', escape)}
   </main>
-  <footer class="footer wrap">
-    <div><strong>Open Maktab</strong><br><a href="mailto:info@openmaktab.com">info@openmaktab.com</a></div>
-    <nav class="language-nav" aria-label="Sprachen">
-      <a href="/" lang="en">English</a><a href="/ur/" lang="ur">اردو</a><a href="/hi/" lang="hi">हिन्दी</a><a href="/de/" aria-current="page">Deutsch</a>
-    </nav>
-  </footer>
+  ${siteFooter('de', { path: '/', pathFor: (locale) => locale === 'en' ? '/' : `/${locale}/`, escape, nonprofit: 'Gemeinnützige Organisation in den USA' })}
 </body>
 </html>`;
 }
