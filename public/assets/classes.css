@@ -66,3 +66,7 @@
 .timetable-steps h2 { font: 700 1rem/1.3 var(--body); margin-block-end: 5px; }
 .timetable-steps p { font-size: .93rem; color: var(--muted); }
 @media (max-width: 620px) { .timetable-steps { grid-template-columns: minmax(0, 1fr); } }
+
+.german-course h1 { hyphens: auto; overflow-wrap: anywhere; }
+:lang(de) #anmelden { border-block-start: 1px solid var(--line); }
+:lang(de) #anmelden h2 { font-size: clamp(1.85rem, 4vw, 2.9rem); line-height: 1.16; }

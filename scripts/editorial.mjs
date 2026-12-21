@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 const headings = {
   en: 'In this guide',
   ur: 'اس رہنما میں',
-  hi: 'इस मार्गदर्शिका में'
+  hi: 'इस मार्गदर्शिका में',
+  de: 'Informationen für Eltern'
 };
 
 export function paragraphGuide(path, language, escape) {
