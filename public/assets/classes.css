@@ -70,3 +70,14 @@
 .german-course h1 { hyphens: auto; overflow-wrap: anywhere; }
 :lang(de) #anmelden { border-block-start: 1px solid var(--line); }
 :lang(de) #anmelden h2 { font-size: clamp(1.85rem, 4vw, 2.9rem); line-height: 1.16; }
+
+.giving-estimator fieldset { border: 0; padding: 0; margin: 12px 0; min-inline-size: 0; }
+.giving-estimator legend, .giving-custom { font-weight: 700; }
+.giving-options { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 5px; }
+.giving-options label { position: relative; cursor: pointer; }
+.giving-options input { position: absolute; opacity: 0; }
+.giving-options span { display: block; padding: 7px 10px; background: #fffaf2; border: 1px solid var(--panel-border); border-radius: 7px; }
+.giving-options input:checked + span { background: var(--maroon); color: #fff; }
+.giving-options input:focus-visible + span { outline: 2px solid var(--maroon); outline-offset: 2px; }
+.giving-custom input { display: block; max-width: 100%; margin-block-start: 4px; font: inherit; padding: 5px; }
+.giving-result { min-height: 2.5em; margin-block-start: 10px; }
