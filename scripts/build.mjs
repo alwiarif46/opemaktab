@@ -9,6 +9,7 @@ import { girlsClasses } from '../content/girls-classes.mjs';
 import { syllabusPage } from '../content/syllabus.mjs';
 import { timetablePage } from '../content/timetable.mjs';
 import { teachersPage } from '../content/teachers.mjs';
+import { teach, teachPage } from '../content/teach.mjs';
 import { paragraphGuide } from './editorial.mjs';
 import { structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
@@ -105,7 +106,7 @@ function page(language, path, copy, body) {
   <link rel="alternate" hreflang="x-default" href="${origin + path}">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">
-  ${(path.startsWith('/classes/') || ['/timetable/', '/teachers/'].includes(path)) ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
+  ${(path.startsWith('/classes/') || ['/timetable/', '/teachers/', '/teach/'].includes(path)) ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
   ${path === '/syllabus/' ? '<link rel="stylesheet" href="/assets/syllabus.css">' : ''}
   <script type="application/ld+json">${structuredData(path, origin + pathFor(language, path), copy.title)}</script>
 </head>
@@ -123,7 +124,7 @@ function page(language, path, copy, body) {
   </header>
   <main id="main">${body}${paragraphGuide(path, language, escape)}</main>
   <footer class="footer wrap">
-    <div><strong>Open Maktab</strong><p>${escape(home.nonprofit)} · ${link(pathFor(language, '/why-free/'), whyFree[language].heading)}</p>${link(pathFor(language, '/contact/'), contact[language].heading)} · ${link(pathFor(language, '/privacy/'), privacy[language].heading)} · ${link(pathFor(language, '/terms/'), terms[language].heading)}</div>
+    <div><strong>Open Maktab</strong><p>${escape(home.nonprofit)} · ${link(pathFor(language, '/why-free/'), whyFree[language].heading)}</p>${link(pathFor(language, '/contact/'), contact[language].heading)} · ${link(pathFor(language, '/teach/'), teach[language].heading)} · ${link(pathFor(language, '/privacy/'), privacy[language].heading)} · ${link(pathFor(language, '/terms/'), terms[language].heading)}</div>
     <nav class="language-nav" aria-label="${escape(home.languages)}">
       ${Object.entries(languages).map(([locale, { name }]) => `<a href="${pathFor(locale, path)}" lang="${locale}" hreflang="${locale}"${locale === language ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
     </nav>
@@ -155,7 +156,8 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/classes/girls/', ...coursePage(language, girlsClasses[language], pathFor, escape)],
     ['/syllabus/', ...syllabusPage(language, pathFor, escape)],
     ['/timetable/', ...timetablePage(language, pathFor, escape)],
-    ['/teachers/', ...teachersPage(language, pathFor, escape)]
+    ['/teachers/', ...teachersPage(language, pathFor, escape)],
+    ['/teach/', ...teachPage(language, pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));
