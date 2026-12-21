@@ -13,6 +13,7 @@ import { teach, teachPage } from '../content/teach.mjs';
 import { teacherApplicationPage } from '../content/teacher-application.mjs';
 import { about, aboutPage } from '../content/about.mjs';
 import { maktab, maktabPage } from '../content/maktab.mjs';
+import { faq, faqPage } from '../content/faq.mjs';
 import { paragraphGuide } from './editorial.mjs';
 import { structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
@@ -125,9 +126,9 @@ function page(language, path, copy, body) {
     </nav>
     ${link(pathFor(language, '/join/'), home.join, 'button header-join')}
   </header>
-  <main id="main">${body}${paragraphGuide(path, language, escape)}</main>
+  <main id="main">${body}${path === '/faq/' ? '' : paragraphGuide(path, language, escape)}</main>
   <footer class="footer wrap">
-    <div><strong>Open Maktab</strong><p>${escape(home.nonprofit)} · ${link(pathFor(language, '/why-free/'), whyFree[language].heading)}</p>${link(pathFor(language, '/about/'), about[language].heading)} · ${link(pathFor(language, '/what-is-a-maktab/'), maktab[language].heading)} · ${link(pathFor(language, '/contact/'), contact[language].heading)} · ${link(pathFor(language, '/teach/'), teach[language].heading)} · ${link(pathFor(language, '/privacy/'), privacy[language].heading)} · ${link(pathFor(language, '/terms/'), terms[language].heading)}</div>
+    <div><strong>Open Maktab</strong><p>${escape(home.nonprofit)} · ${link(pathFor(language, '/why-free/'), whyFree[language].heading)}</p>${link(pathFor(language, '/faq/'), faq[language].heading)} · ${link(pathFor(language, '/about/'), about[language].heading)} · ${link(pathFor(language, '/what-is-a-maktab/'), maktab[language].heading)} · ${link(pathFor(language, '/contact/'), contact[language].heading)} · ${link(pathFor(language, '/teach/'), teach[language].heading)} · ${link(pathFor(language, '/privacy/'), privacy[language].heading)} · ${link(pathFor(language, '/terms/'), terms[language].heading)}</div>
     <nav class="language-nav" aria-label="${escape(home.languages)}">
       ${Object.entries(languages).map(([locale, { name }]) => `<a href="${pathFor(locale, path)}" lang="${locale}" hreflang="${locale}"${locale === language ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
     </nav>
@@ -163,7 +164,8 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/teach/', ...teachPage(language, pathFor, escape)],
     ['/teach/apply/', ...teacherApplicationPage(language, escape)],
     ['/about/', ...aboutPage(language, pathFor, escape)],
-    ['/what-is-a-maktab/', ...maktabPage(language, pathFor, escape)]
+    ['/what-is-a-maktab/', ...maktabPage(language, pathFor, escape)],
+    ['/faq/', ...faqPage(language, pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));
