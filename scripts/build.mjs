@@ -1,0 +1,115 @@
+import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { pages } from '../content/home.mjs';
+
+const output = new URL('../dist/', import.meta.url);
+const publicFiles = new URL('../public/', import.meta.url);
+const origin = 'https://openmaktab.com';
+const languages = {
+  en: { name: 'English', prefix: '', direction: 'ltr' },
+  ur: { name: 'اردو', prefix: '/ur', direction: 'rtl' },
+  hi: { name: 'हिन्दी', prefix: '/hi', direction: 'ltr' }
+};
+
+const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[character]));
+
+const pathFor = (language, path = '/') => languages[language].prefix + path;
+const link = (href, label, type = '') => `<a href="${escape(href)}"${type ? ` class="${type}"` : ''}>${escape(label)}</a>`;
+
+function section({ id, title, paragraphs, list }) {
+  return `<section class="reading-section" id="${id}">
+    <h2>${escape(title)}</h2>
+    ${paragraphs.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}
+    ${list ? `<ul>${list.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>` : ''}
+  </section>`;
+}
+
+function homepage(language, copy) {
+  return `
+    <section class="hero wrap" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="kicker">${escape(copy.kicker)}</p>
+        <h1 id="page-title">${escape(copy.headline)} <em>${escape(copy.headlineAccent)}</em></h1>
+        <p class="intro">${escape(copy.intro)}</p>
+        <div class="actions">
+          ${link('#lessons', copy.browse, 'button')}
+          ${link(pathFor(language, '/join/'), copy.join, 'text-link')}
+        </div>
+      </div>
+      <figure><img src="/assets/reading-stand.webp" width="1448" height="1086" alt="" fetchpriority="high"></figure>
+    </section>
+    <section class="resources wrap" id="lessons">
+      <h2>${escape(copy.resources)}</h2>
+      <div class="resource-grid">
+        ${copy.cards.map(({ label, title, description }) => `<details><summary>
+          <small>${escape(label)}</small><strong>${escape(title)}</strong>
+        </summary><p>${escape(description)}</p></details>`).join('')}
+      </div>
+    </section>
+    <div class="wrap longform">
+      <aside class="contents" aria-label="${escape(copy.contents)}">
+        <strong>${escape(copy.contents)}</strong>
+        <ul>${[...copy.sections, { id: 'questions', title: copy.questions }].map(({ id, title }) => `<li>${link('#' + id, title)}</li>`).join('')}</ul>
+      </aside>
+      <div>
+        ${copy.sections.map(section).join('')}
+        <section id="questions" class="reading-section">
+          <h2>${escape(copy.questions)}</h2>
+          ${copy.faq.map(([question, answer]) => `<details><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`).join('')}
+        </section>
+        <section class="join-panel" id="join">
+          <h2>${escape(copy.join)}</h2>
+          <p>${escape(copy.launch)}</p>
+          ${link(pathFor(language, '/join/'), copy.join, 'button')}
+        </section>
+      </div>
+    </div>`;
+}
+
+function page(language, copy) {
+  const { direction } = languages[language];
+  return `<!doctype html>
+<html lang="${language}" dir="${direction}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escape(copy.title)}</title>
+  <meta name="description" content="${escape(copy.description)}">
+  <link rel="canonical" href="${origin + pathFor(language)}">
+  ${Object.keys(languages).map((locale) => `<link rel="alternate" hreflang="${locale}" href="${origin + pathFor(locale)}">`).join('\n  ')}
+  <link rel="alternate" hreflang="x-default" href="${origin}/">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  ${link('#main', copy.skip, 'skip')}
+  <header class="site-header wrap">
+    <a class="brand" href="${pathFor(language)}"><span class="book-mark" aria-hidden="true"></span><span>Open Maktab</span></a>
+    <nav class="site-nav" aria-label="${escape(copy.navigation)}">
+      ${link('#lessons', copy.browse)}
+      ${link('#classes', copy.classes)}
+      ${link('#safety', copy.safety)}
+    </nav>
+    ${link(pathFor(language, '/join/'), copy.join, 'button header-join')}
+  </header>
+  <main id="main">${homepage(language, copy)}</main>
+  <footer class="footer wrap">
+    <div><strong>Open Maktab</strong><p>${escape(copy.nonprofit)}</p>${link('mailto:info@openmaktab.com', 'info@openmaktab.com')}</div>
+    <nav class="language-nav" aria-label="${escape(copy.languages)}">
+      ${Object.entries(languages).map(([locale, { name }]) => `<a href="${pathFor(locale)}" lang="${locale}" hreflang="${locale}"${locale === language ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
+    </nav>
+  </footer>
+</body>
+</html>
+`;
+}
+
+await rm(output, { recursive: true, force: true });
+await cp(publicFiles, output, { recursive: true });
+for (const [language, copy] of Object.entries(pages)) {
+  const directory = new URL('.' + pathFor(language), output);
+  await mkdir(directory, { recursive: true });
+  await writeFile(new URL('index.html', directory), page(language, copy));
+}
+console.log('Built the English, Urdu and Hindi homepages in dist/.');
