@@ -116,3 +116,9 @@ html { scroll-padding-block-start: 24px; }
   .maktab-comparison table { font-size: .9rem; }
   .maktab-comparison :is(th, td) { padding: 8px; }
 }
+
+.faq-layout { padding-block-start: 0; }
+.faq-answers .reading-section { max-width: none; padding-block-end: 19px; }
+.faq-answers details { border: 1px solid var(--panel-border); border-radius: 9px; background: #fffaf2; margin-block-end: 7px; padding: 0 11px 0 13px; }
+.faq-answers summary { min-height: 45px; padding-block: 9px; color: var(--maroon); }
+.faq-answers details[open] { padding-block-end: 12px; }
