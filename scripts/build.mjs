@@ -4,6 +4,7 @@ import { classesPage, classIndex } from '../content/classes.mjs';
 import { coursePage } from '../content/course-page.mjs';
 import { quranClasses } from '../content/quran-classes.mjs';
 import { qaidaClasses } from '../content/qaida-classes.mjs';
+import { islamicStudiesClasses } from '../content/islamic-studies-classes.mjs';
 import { paragraphGuide } from './editorial.mjs';
 import { structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
@@ -142,9 +143,10 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/contact/', contact[language], informationPage(language, contact[language], pathFor, escape)],
     ['/privacy/', privacy[language], informationPage(language, privacy[language], pathFor, escape)],
     ['/terms/', terms[language], informationPage(language, terms[language], pathFor, escape)],
-    ['/classes/', ...classesPage(language, pathFor, escape, ['quran', 'noorani-qaida'])],
+    ['/classes/', ...classesPage(language, pathFor, escape, ['quran', 'noorani-qaida', 'islamic-studies'])],
     ['/classes/quran/', ...coursePage(language, quranClasses[language], pathFor, escape)],
-    ['/classes/noorani-qaida/', ...coursePage(language, qaidaClasses[language], pathFor, escape)]
+    ['/classes/noorani-qaida/', ...coursePage(language, qaidaClasses[language], pathFor, escape)],
+    ['/classes/islamic-studies/', ...coursePage(language, islamicStudiesClasses[language], pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));

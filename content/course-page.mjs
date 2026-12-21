@@ -15,6 +15,11 @@ export function coursePage(language, copy, pathFor, escape) {
     </div>
     <details><summary>${escape(copy.exercise[2])}</summary><p>${escape(copy.exercise[3])}</p></details>
   </section>` : '';
+  const references = copy.references ? `<section class="wrap course-references">
+    <h2>${escape(copy.sources)}</h2>
+    <ul>${copy.references.map(([url, label]) => `<li><a href="${escape(url)}">${escape(label)}</a></li>`).join('')}</ul>
+    <p>${escape(copy.note)} <time datetime="2026-12-21">${escape(copy.updated)}</time></p>
+  </section>` : '';
   return [copy, `<section class="wrap course-detail">
     <div class="course-detail-copy">
       <nav aria-label="${escape(nav.classes)}"><a href="${pathFor(language, '/classes/')}">${escape(nav.classes)}</a></nav>
@@ -36,5 +41,5 @@ export function coursePage(language, copy, pathFor, escape) {
   <nav class="wrap course-links" aria-label="${escape(copy.related)}">
     ${copy.links.map(([path, label]) => `<a class="jump-link" href="${pathFor(language, path)}">${escape(label)}<span aria-hidden="true">↗</span></a>`).join('')}
     <a class="jump-link" href="${pathFor(language, '/child-safety/')}">${escape(nav.safety)}<span aria-hidden="true">↗</span></a>
-  </nav>${exercise}`];
+  </nav>${exercise}${references}`];
 }
