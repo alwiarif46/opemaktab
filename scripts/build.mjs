@@ -4,6 +4,7 @@ import { registration, registrationPage } from '../content/join.mjs';
 import { placementPage } from '../content/placement.mjs';
 import { waitingListPage } from '../content/waiting-list.mjs';
 import { howItWorks } from '../content/how-it-works.mjs';
+import { whyFree } from '../content/why-free.mjs';
 import { informationPage } from './information.mjs';
 
 const output = new URL('../dist/', import.meta.url);
@@ -101,7 +102,7 @@ function page(language, path, copy, body) {
   </header>
   <main id="main">${body}</main>
   <footer class="footer wrap">
-    <div><strong>Open Maktab</strong><p>${escape(home.nonprofit)}</p>${link('mailto:info@openmaktab.com', 'info@openmaktab.com')}</div>
+    <div><strong>Open Maktab</strong><p>${escape(home.nonprofit)} · ${link(pathFor(language, '/why-free/'), whyFree[language].heading)}</p>${link('mailto:info@openmaktab.com', 'info@openmaktab.com')}</div>
     <nav class="language-nav" aria-label="${escape(home.languages)}">
       ${Object.entries(languages).map(([locale, { name }]) => `<a href="${pathFor(locale, path)}" lang="${locale}" hreflang="${locale}"${locale === language ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
     </nav>
@@ -119,7 +120,8 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/join/', registration[language], registrationPage(language, registration[language], pathFor, escape)],
     ['/placement-test/', ...placementPage(language, pathFor, escape)],
     ['/waiting-list/', ...waitingListPage(language, pathFor, escape)],
-    ['/how-it-works/', howItWorks[language], informationPage(language, howItWorks[language], pathFor, escape)]
+    ['/how-it-works/', howItWorks[language], informationPage(language, howItWorks[language], pathFor, escape)],
+    ['/why-free/', whyFree[language], informationPage(language, whyFree[language], pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     const directory = new URL('.' + pathFor(language, path), output);
