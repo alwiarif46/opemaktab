@@ -7,7 +7,7 @@ export const donate = {
     impact: 'Estimate the teaching costs a gift could support', model: 'Gift amount in US dollars', select: 'Choose a gift amount',
     custom: 'Enter a different amount (USD)', monthly: 'Monthly', once: 'One-time', frequency: 'Gift frequency',
     status: 'Online giving is not open yet', statusText: 'Use the estimator to explore the budget. It does not submit a donation or collect payment details.',
-    contact: 'Ask about supporting Open Maktab', refunds: 'Read the draft refund policy', units: ['child-month', 'child-months'],
+    contact: 'Ask about supporting Open Maktab', refunds: 'Read the draft refund policy', sponsor: 'Sponsor a class', units: ['child-month', 'child-months'],
     result: '{amount} {frequency} could cover about {quantity} {unit} of teaching costs.'
   },
   ur: {
@@ -18,7 +18,7 @@ export const donate = {
     impact: 'عطیے سے تدریس کے خرچ کا اندازہ لگائیں', model: 'عطیے کی رقم امریکی ڈالر میں', select: 'عطیے کی رقم منتخب کریں',
     custom: 'کوئی اور رقم درج کریں (امریکی ڈالر)', monthly: 'ماہانہ', once: 'ایک بار', frequency: 'عطیہ دینے کی مدت',
     status: 'آن لائن عطیات ابھی شروع نہیں ہوئے', statusText: 'اس حساب سے بجٹ کا اندازہ لگائیں۔ یہاں عطیہ جمع نہیں ہوتا اور ادائیگی کی معلومات نہیں مانگی جاتیں۔',
-    contact: 'اوپن مکتب کی مدد کے بارے میں پوچھیں', refunds: 'عطیہ واپسی کی مجوزہ پالیسی پڑھیں', units: ['بچے کی ایک ماہ کی تدریس', 'بچوں کے ماہانہ تعلیمی خرچ'],
+    contact: 'اوپن مکتب کی مدد کے بارے میں پوچھیں', refunds: 'عطیہ واپسی کی مجوزہ پالیسی پڑھیں', sponsor: 'کلاس کی کفالت کریں', units: ['بچے کی ایک ماہ کی تدریس', 'بچوں کے ماہانہ تعلیمی خرچ'],
     result: '{amount} ({frequency}) تقریباً {quantity} بچوں کی ایک ماہ کی تدریس کے بجٹ کے برابر ہے۔'
   },
   hi: {
@@ -29,7 +29,7 @@ export const donate = {
     impact: 'अनुमान लगाएँ कि दान से पढ़ाई का कितना ख़र्च पूरा होगा', model: 'अमेरिकी डॉलर में दान की राशि', select: 'दान की राशि चुनें',
     custom: 'अलग राशि दर्ज करें (अमेरिकी डॉलर)', monthly: 'मासिक', once: 'एक बार', frequency: 'दान की आवृत्ति',
     status: 'ऑनलाइन दान अभी शुरू नहीं हुआ है', statusText: 'यह कैलकुलेटर बजट का अनुमान दिखाता है। इससे दान जमा नहीं होता और भुगतान की जानकारी नहीं ली जाती।',
-    contact: 'ओपन मकतब की मदद के बारे में पूछें', refunds: 'दान वापसी नीति का मसौदा पढ़ें', units: ['बच्चे का एक महीने का ख़र्च', 'बच्चों का एक महीने का ख़र्च'],
+    contact: 'ओपन मकतब की मदद के बारे में पूछें', refunds: 'दान वापसी नीति का मसौदा पढ़ें', sponsor: 'कक्षा का ख़र्च उठाने में मदद करें', units: ['बच्चे का एक महीने का ख़र्च', 'बच्चों का एक महीने का ख़र्च'],
     result: '{amount} ({frequency}) से लगभग {quantity} {unit} पूरा हो सकता है।'
   }
 };
@@ -43,7 +43,7 @@ export function donatePage(language, pathFor, escape) {
       <p class="intro">${escape(copy.intro)}</p>
       <div class="timetable-status">
         <h2>${escape(copy.status)}</h2><p>${escape(copy.statusText)}</p>
-        <div class="actions"><a class="button" href="${pathFor(language,'/contact/')}">${escape(copy.contact)}</a><a class="text-link" href="${pathFor(language,'/refunds/')}">${escape(copy.refunds)}</a></div>
+        <div class="actions"><a class="button" href="${pathFor(language,'/contact/')}">${escape(copy.contact)}</a><a class="text-link" href="${pathFor(language,'/refunds/')}">${escape(copy.refunds)}</a><a class="text-link" href="${pathFor(language,'/donate/sponsor-a-class/')}">${escape(copy.sponsor)}</a></div>
       </div>
     </div>
     <section class="course-outline giving-estimator" aria-labelledby="giving-impact">
