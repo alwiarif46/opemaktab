@@ -90,7 +90,7 @@ h1, h2 { font-family: var(--heading); font-weight: 600; }
 .form-page form { border-block-start: 1px solid var(--line); margin-block-start: 25px; padding-block-start: 25px; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
 .form-grid label { display: grid; align-content: start; gap: 5px; font-weight: 600; }
-.form-grid input, .form-grid select { width: 100%; min-height: 45px; font: inherit; color: var(--ink); border: 1px solid #bca98b; border-radius: 2px; padding: 7px 10px; background: white; }
+.form-grid input, .form-grid select, .form-grid textarea { width: 100%; min-height: 45px; font: inherit; color: var(--ink); border: 1px solid #bca98b; border-radius: 2px; padding: 7px 10px; background: white; }
 .full-field { grid-column: 1 / -1; }
 .form-note { margin-block: 15px; font-size: .91rem; color: var(--muted); }
 .consent { display: flex; gap: 10px; align-items: baseline; margin-block: 16px; }
