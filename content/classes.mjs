@@ -11,7 +11,7 @@ export const classIndex = {
     heading: 'Free live Islamic classes for kids online',
     intro: 'Children ages 4–16 learn Quran and Islamic studies live with a teacher. Classes are free forever and meet in small groups.',
     facts: [['Ages', '4–16 years'], ['Lesson length', '30 minutes'], ['Weekly classes', '3 sessions'], ['Group size', 'Up to 8 children']],
-    join: 'Join a free class', placement: 'Check reading level', works: 'How classes work', syllabus: 'See the syllabus', timetable: 'View the class timetable',
+    join: 'Join a free class', placement: 'Check reading level', works: 'How classes work', syllabus: 'See the syllabus', timetable: 'View the class timetable', teachers: 'Meet the teachers',
     classes: 'Explore the classes', finder: 'Find a starting point',
     instructions: 'Choose your child’s age, reading level and preferred teaching language for a recommendation to discuss at placement.',
     labels: ['Age band', 'Reading level', 'Teaching language'],
@@ -33,7 +33,7 @@ export const classIndex = {
     heading: 'بچوں کے لیے مفت آن لائن اسلامی کلاسیں',
     intro: '۴ سے ۱۶ سال کے بچے استاد کے ساتھ براہِ راست قرآن اور اسلامیات سیکھتے ہیں۔ چھوٹے گروپوں کی کلاسیں ہمیشہ مفت ہیں۔',
     facts: [['عمر', '۴ سے ۱۶ سال'], ['سبق کا دورانیہ', '۳۰ منٹ'], ['ہفتہ وار کلاسیں', '۳ کلاسیں'], ['گروپ', 'زیادہ سے زیادہ ۸ بچے']],
-    join: 'مفت کلاس میں شامل ہوں', placement: 'پڑھنے کی سطح جانچیں', works: 'کلاس کا طریقۂ کار', syllabus: 'نصاب دیکھیں', timetable: 'کلاسوں کا شیڈول دیکھیں',
+    join: 'مفت کلاس میں شامل ہوں', placement: 'پڑھنے کی سطح جانچیں', works: 'کلاس کا طریقۂ کار', syllabus: 'نصاب دیکھیں', timetable: 'کلاسوں کا شیڈول دیکھیں', teachers: 'اساتذہ سے ملیں',
     classes: 'کلاسیں دیکھیں', finder: 'آغاز کے لیے مناسب کلاس',
     instructions: 'عمر، پڑھنے کی سطح اور تدریسی زبان منتخب کریں۔ تجویز پر ابتدائی کال میں بات کی جا سکتی ہے۔',
     labels: ['عمر کا گروپ', 'پڑھنے کی سطح', 'تدریسی زبان'],
@@ -55,7 +55,7 @@ export const classIndex = {
     heading: 'बच्चों के लिए मुफ़्त लाइव इस्लामी कक्षाएँ',
     intro: '4 से 16 साल के बच्चे शिक्षक के साथ लाइव क़ुरआन और इस्लामी तालीम सीखते हैं। छोटे समूहों की कक्षाएँ हमेशा मुफ़्त हैं।',
     facts: [['उम्र', '4 से 16 साल'], ['पाठ का समय', '30 मिनट'], ['हफ़्ते में कक्षाएँ', '3 कक्षाएँ'], ['समूह', 'अधिकतम 8 बच्चे']],
-    join: 'मुफ़्त कक्षा में जुड़ें', placement: 'पढ़ने का स्तर जाँचें', works: 'कक्षा कैसे चलती है', syllabus: 'पाठ्यक्रम देखें', timetable: 'कक्षा की समय-सारणी देखें',
+    join: 'मुफ़्त कक्षा में जुड़ें', placement: 'पढ़ने का स्तर जाँचें', works: 'कक्षा कैसे चलती है', syllabus: 'पाठ्यक्रम देखें', timetable: 'कक्षा की समय-सारणी देखें', teachers: 'शिक्षकों से मिलें',
     classes: 'कक्षाएँ देखें', finder: 'सही शुरुआत ढूँढें',
     instructions: 'बच्चे की उम्र, पढ़ने का स्तर और पढ़ाई की भाषा चुनें। सुझाए गए स्तर पर शुरुआती कॉल में बात करें।',
     labels: ['आयु समूह', 'पढ़ने का स्तर', 'पढ़ाई की भाषा'],
@@ -96,7 +96,7 @@ export function classesPage(language, pathFor, escape, linkedTracks) {
   <section class="wrap class-tracks">
     <h2>${escape(copy.classes)}</h2>
     <div class="class-grid">${tracks}</div>
-    <div class="actions"><a class="text-link" href="${pathFor(language, '/how-it-works/')}">${escape(copy.works)}</a><a class="text-link" href="${pathFor(language, '/syllabus/')}">${escape(copy.syllabus)}</a><a class="text-link" href="${pathFor(language, '/timetable/')}">${escape(copy.timetable)}</a></div>
+    <div class="actions"><a class="text-link" href="${pathFor(language, '/how-it-works/')}">${escape(copy.works)}</a><a class="text-link" href="${pathFor(language, '/syllabus/')}">${escape(copy.syllabus)}</a><a class="text-link" href="${pathFor(language, '/timetable/')}">${escape(copy.timetable)}</a><a class="text-link" href="${pathFor(language, '/teachers/')}">${escape(copy.teachers)}</a></div>
   </section>
   <section class="wrap finder-section" data-finder hidden>
     <h2>${escape(copy.finder)}</h2>

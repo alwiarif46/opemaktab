@@ -8,6 +8,7 @@ import { islamicStudiesClasses } from '../content/islamic-studies-classes.mjs';
 import { girlsClasses } from '../content/girls-classes.mjs';
 import { syllabusPage } from '../content/syllabus.mjs';
 import { timetablePage } from '../content/timetable.mjs';
+import { teachersPage } from '../content/teachers.mjs';
 import { paragraphGuide } from './editorial.mjs';
 import { structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
@@ -104,7 +105,7 @@ function page(language, path, copy, body) {
   <link rel="alternate" hreflang="x-default" href="${origin + path}">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">
-  ${(path.startsWith('/classes/') || path === '/timetable/') ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
+  ${(path.startsWith('/classes/') || ['/timetable/', '/teachers/'].includes(path)) ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
   ${path === '/syllabus/' ? '<link rel="stylesheet" href="/assets/syllabus.css">' : ''}
   <script type="application/ld+json">${structuredData(path, origin + pathFor(language, path), copy.title)}</script>
 </head>
@@ -153,7 +154,8 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/classes/islamic-studies/', ...coursePage(language, islamicStudiesClasses[language], pathFor, escape)],
     ['/classes/girls/', ...coursePage(language, girlsClasses[language], pathFor, escape)],
     ['/syllabus/', ...syllabusPage(language, pathFor, escape)],
-    ['/timetable/', ...timetablePage(language, pathFor, escape)]
+    ['/timetable/', ...timetablePage(language, pathFor, escape)],
+    ['/teachers/', ...teachersPage(language, pathFor, escape)]
   ];
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));
