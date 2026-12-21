@@ -18,7 +18,8 @@ const contentTypes = {
   '.mjs': 'text/javascript; charset=utf-8',
   '.webp': 'image/webp',
   '.xml': 'application/xml; charset=utf-8',
-  '.txt': 'text/plain; charset=utf-8'
+  '.txt': 'text/plain; charset=utf-8',
+  '.pdf': 'application/pdf'
 };
 
 createServer(async (req, res) => {
