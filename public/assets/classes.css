@@ -84,3 +84,16 @@
 
 .learn-card .actions { margin-block-start: 12px; }
 .learn-card .actions .text-link { min-height: 44px; }
+
+.printable-practice { margin-block-start: 22px; }
+.practice-letters { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin-block: 10px; }
+.practice-letters div { padding: 8px; text-align: center; border: 1px solid var(--panel-border); border-radius: 8px; background: white; }
+.practice-letters dt { font: 600 2.5rem/1.4 'Noto Naskh Arabic', serif; }
+.practice-letters dd { margin: 0; }
+@media print {
+  body:has(.printable-practice) > :not(main),
+  main:has(.printable-practice) > :not(section:has(.printable-practice)),
+  section:has(> .printable-practice) > :not(.printable-practice),
+  .printable-practice :is(button, details) { display: none; }
+  .printable-practice { break-inside: avoid; }
+}
