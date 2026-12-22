@@ -8,7 +8,7 @@ const copy = {
     description: 'Learn 25 daily duas with Arabic, simple meanings, Quran and hadith references, printable cards and a ten-week family plan.',
     heading: '25 daily duas for kids', intro: 'Find Arabic duas for everyday moments and Quran prayers for learning, family and reflection. The cards include a learning meaning and source.',
     classes: 'Explore Islamic studies', nav: 'Choose a moment', print: 'Print the dua cards',
-    cards: 'Daily dua cards', meaning: 'Learning meaning', source: 'Source', quran: 'Quran',
+    cards: 'Daily dua cards', eating: 'Read the mealtime guide', meaning: 'Learning meaning', source: 'Source', quran: 'Quran',
     sections: ['Morning and bedtime','Meals','Home and mosque','Weather and travel','Learning and family','Quran prayers for reflection'],
     review: 'Arabic excerpts follow the linked sources. The learning meanings remain for teacher review.',
     tracker: 'Practice record', columns: ['Dua and moment','Listened','Read with help','Revisited']
@@ -18,7 +18,7 @@ const copy = {
     description: 'عربی متن، آسان معنی، قرآن و حدیث کے حوالے، پرنٹ کارڈ اور دس ہفتوں کے منصوبے کے ساتھ ۲۵ دعائیں سیکھیں۔',
     heading: 'بچوں کے لیے ۲۵ روزمرہ دعائیں', intro: 'روزمرہ مواقع کے لیے عربی دعائیں اور علم، خاندان اور سوچ بچار کے لیے قرآنی دعائیں پڑھیں۔ ہر کارڈ میں آسان معنی اور حوالہ ہے۔',
     classes: 'اسلامیات کی کلاسیں دیکھیں', nav: 'موقع منتخب کریں', print: 'دعاؤں کے کارڈ پرنٹ کریں',
-    cards: 'روزمرہ دعاؤں کے کارڈ', meaning: 'سمجھنے کے لیے معنی', source: 'حوالہ', quran: 'قرآن',
+    cards: 'روزمرہ دعاؤں کے کارڈ', eating: 'کھانے کی دعاؤں کی رہنمائی پڑھیں', meaning: 'سمجھنے کے لیے معنی', source: 'حوالہ', quran: 'قرآن',
     sections: ['صبح اور سونے کا وقت','کھانا','گھر اور مسجد','موسم اور سفر','علم اور خاندان','غور و فکر کے لیے قرآنی دعائیں'],
     review: 'عربی اقتباسات منسلک ذرائع کے مطابق ہیں۔ آسان معنی اساتذہ کے جائزے کے لیے ہیں۔',
     tracker: 'مشق کا ریکارڈ', columns: ['دعا اور موقع','سنی','مدد سے پڑھی','دہرائی']
@@ -28,7 +28,7 @@ const copy = {
     description: 'अरबी पाठ, आसान अर्थ, क़ुरआन और हदीस के संदर्भ, प्रिंट कार्ड और दस हफ़्ते की योजना के साथ 25 दुआएँ सीखें।',
     heading: 'बच्चों के लिए 25 रोज़मर्रा की दुआएँ', intro: 'रोज़ के मौकों के लिए अरबी दुआएँ और सीखने, परिवार और सोच-विचार के लिए क़ुरआन की दुआएँ पढ़ें। हर कार्ड में आसान अर्थ और संदर्भ है।',
     classes: 'इस्लामी तालीम की कक्षाएँ देखें', nav: 'मौका चुनें', print: 'दुआ कार्ड प्रिंट करें',
-    cards: 'रोज़मर्रा की दुआओं के कार्ड', meaning: 'समझने के लिए अर्थ', source: 'संदर्भ', quran: 'क़ुरआन',
+    cards: 'रोज़मर्रा की दुआओं के कार्ड', eating: 'खाने की दुआओं की मार्गदर्शिका पढ़ें', meaning: 'समझने के लिए अर्थ', source: 'संदर्भ', quran: 'क़ुरआन',
     sections: ['सुबह और सोने का समय','खाना','घर और मस्जिद','मौसम और सफ़र','पढ़ाई और परिवार','सोच-विचार के लिए क़ुरआन की दुआएँ'],
     review: 'अरबी अंश दिए गए स्रोतों के अनुसार हैं। आसान अर्थ शिक्षक की समीक्षा के लिए हैं।',
     tracker: 'अभ्यास का रिकॉर्ड', columns: ['दुआ और मौका','सुना','मदद से पढ़ा','दोहराया']
@@ -51,6 +51,7 @@ export function dailyDuasPage(language, pathFor, escape) {
       <button type="button" class="button print-practice" hidden>${escape(labels.print)}</button>
       ${groups.map(([start,end], group)=>`<section class="dua-group" id="dua-group-${group+1}">
         <h3>${escape(labels.sections[group])}</h3>
+        ${group === 1 ? `<a class="text-link" href="${pathFor(language, '/learn/duas/eating/')}">${escape(labels.eating)}</a>` : ''}
         <div class="kalima-grid">
           ${entries.slice(start,end).map(([arabic,url,ref],i)=>{
             const [title,meaning] = meanings[start+i];

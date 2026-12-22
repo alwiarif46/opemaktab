@@ -173,3 +173,7 @@
   .dua-card .kalima-arabic { font-size: 13pt; line-height: 1.6; }
   .dua-group h3 { break-after: avoid; }
 }
+
+@media screen and (min-width: 980px) {
+  .kalima-grid[data-card-count="3"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
