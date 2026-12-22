@@ -32,9 +32,9 @@ export function quizPage(topic, language, pathFor, escape) {
     throw new Error(`Expected 15 questions, answers and sources for ${topic.slug} (${language})`);
   }
 
-  const answerText = (options, answer, explanation, source) => `<p><strong>${escape(copy.correct)}</strong> · ${escape(options[answer])}</p>
+  const answerText = (options, answer, explanation, source, index) => `<p><strong>${escape(copy.correct)}</strong> · ${escape(options[answer])}</p>
     <p>${escape(explanation)}</p>
-    <a class="text-link" href="${escape(source)}">${escape(copy.source)} · <bdi>${escape(source.split('/').at(-1))}</bdi></a>`;
+    <a class="text-link" href="${escape(source)}">${escape(copy.source)} · <bdi>${escape(topic.sourceLabels?.(index, language) ?? source.split('/').at(-1))}</bdi></a>`;
 
   return [text, `<article class="wrap maktab-intro quiz-page">
     <header>
@@ -70,7 +70,7 @@ export function quizPage(topic, language, pathFor, escape) {
             </fieldset>
             <details class="quiz-answer">
               <summary>${escape(copy.explanations)}</summary>
-              ${answerText(options, answer, explanation, source)}
+              ${answerText(options, answer, explanation, source, index)}
             </details>
           </li>`;
         }).join('')}
@@ -84,7 +84,7 @@ export function quizPage(topic, language, pathFor, escape) {
     <section class="quiz-answer-key">
       <h2>${escape(copy.key)}</h2>
       <ol>${questions.map(([, first, second, third, explanation], index) =>
-        `<li>${answerText([first, second, third], topic.answers[index], explanation, topic.sources[index])}</li>`).join('')}</ol>
+        `<li>${answerText([first, second, third], topic.answers[index], explanation, topic.sources[index], index)}</li>`).join('')}</ol>
     </section>
     <p>${escape(copy.review)}</p>
     <script type="module" src="/assets/quiz.mjs"></script>
