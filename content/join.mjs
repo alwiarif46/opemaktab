@@ -23,6 +23,7 @@ export const registration = {
     sending: 'Sending your request…',
     success: 'We received your request. Your child’s place is pending until we confirm a suitable group by email.',
     invalid: 'Check the form and try again.',
+    closed: 'Registration is not open yet. If you have a question, email info@openmaktab.com.',
     unavailable: 'Registration is currently unavailable. Your request was not saved. Please try again later.'
   },
   ur: {
@@ -42,6 +43,7 @@ export const registration = {
     sending: 'درخواست بھیجی جا رہی ہے…',
     success: 'ہمیں آپ کی درخواست مل گئی ہے۔ مناسب گروپ کی تصدیق ہونے تک بچے کی جگہ زیرِ انتظار ہے۔ ہم ای میل سے اطلاع دیں گے۔',
     invalid: 'فارم چیک کریں اور دوبارہ کوشش کریں۔',
+    closed: 'اندراج ابھی شروع نہیں ہوا۔ سوال کے لیے info@openmaktab.com پر ای میل کریں۔',
     unavailable: 'ابھی اندراج دستیاب نہیں ہے۔ درخواست محفوظ نہیں ہوئی۔ بعد میں دوبارہ کوشش کریں۔'
   },
   hi: {
@@ -61,6 +63,7 @@ export const registration = {
     sending: 'अनुरोध भेजा जा रहा है…',
     success: 'हमें आपका अनुरोध मिल गया है। उपयुक्त समूह की पुष्टि ईमेल से होने तक जगह तय नहीं हुई है।',
     invalid: 'फ़ॉर्म जाँचकर फिर कोशिश करें।',
+    closed: 'पंजीकरण अभी शुरू नहीं हुआ है। सवाल के लिए info@openmaktab.com पर ईमेल करें।',
     unavailable: 'पंजीकरण अभी उपलब्ध नहीं है। अनुरोध जमा नहीं हुआ। कृपया बाद में फिर कोशिश करें।'
   },
   de: {
@@ -80,6 +83,7 @@ export const registration = {
     sending: 'Ihre Anfrage wird gesendet …',
     success: 'Wir haben Ihre Anfrage erhalten. Ein Platz ist erst sicher, wenn wir eine passende Gruppe per E-Mail bestätigen.',
     invalid: 'Bitte prüfen Sie Ihre Angaben und versuchen Sie es erneut.',
+    closed: 'Die Anmeldung ist noch nicht geöffnet. Bei Fragen schreiben Sie an info@openmaktab.com.',
     unavailable: 'Die Anmeldung ist derzeit nicht verfügbar. Ihre Anfrage wurde nicht gespeichert.'
   }
 };
@@ -98,7 +102,7 @@ export function registrationPage(language, copy, pathFor, escape, { headingLevel
     <p><a href="${pathFor(language, '/placement-test/')}">${escape(copy.placement)}</a></p>
     <form method="post" action="/api/registration" data-registration
       data-sending="${escape(copy.sending)}" data-success="${escape(copy.success)}"
-      data-invalid="${escape(copy.invalid)}" data-unavailable="${escape(copy.unavailable)}">
+      data-invalid="${escape(copy.invalid)}" data-unavailable="${escape(copy.unavailable)}" data-closed="${escape(copy.closed)}">
       <input type="hidden" name="locale" value="${language}">
       <div class="form-grid">
         ${fields.map(select).join('')}

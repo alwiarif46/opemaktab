@@ -12,6 +12,7 @@ export const teacherApplication = {
     sending: 'Sending application…',
     success: 'We received your teaching application. Open Maktab may contact you by email about the next steps.',
     invalid: 'Check the required information and try again.',
+    closed: 'Teacher applications are not open yet. If you have a question, email info@openmaktab.com.',
     unavailable: 'Teacher applications are currently unavailable. Your application has not been saved.',
     unconfirmed: 'We could not confirm the submission. Try again to check that we received it.'
   },
@@ -28,6 +29,7 @@ export const teacherApplication = {
     sending: 'درخواست بھیجی جا رہی ہے…',
     success: 'آپ کی درخواست موصول ہوگئی ہے۔ اوپن مکتب اگلے مراحل کے بارے میں ای میل سے رابطہ کر سکتا ہے۔',
     invalid: 'درکار معلومات کی جانچ کرکے دوبارہ کوشش کریں۔',
+    closed: 'تدریس کی درخواستیں ابھی شروع نہیں ہوئیں۔ سوال کے لیے info@openmaktab.com پر ای میل کریں۔',
     unavailable: 'تدریسی درخواستیں اس وقت دستیاب نہیں ہیں۔ آپ کی درخواست محفوظ نہیں ہوئی۔',
     unconfirmed: 'درخواست موصول ہونے کی تصدیق نہیں ہو سکی۔ براہِ کرم دوبارہ کوشش کریں۔'
   },
@@ -44,6 +46,7 @@ export const teacherApplication = {
     sending: 'आवेदन भेजा जा रहा है…',
     success: 'आपका आवेदन मिल गया है। अगले चरणों के बारे में ओपन मकतब आपसे ईमेल पर संपर्क कर सकता है।',
     invalid: 'ज़रूरी जानकारी जाँचें और फिर कोशिश करें।',
+    closed: 'शिक्षकों के आवेदन अभी शुरू नहीं हुए हैं। सवाल के लिए info@openmaktab.com पर ईमेल करें।',
     unavailable: 'शिक्षकों के आवेदन अभी उपलब्ध नहीं हैं। आपका आवेदन सहेजा नहीं गया।',
     unconfirmed: 'आवेदन मिलने की पुष्टि नहीं हो सकी। कृपया दोबारा कोशिश करें।'
   }
@@ -55,7 +58,7 @@ export function teacherApplicationPage(language, escape) {
     <h1>${escape(copy.heading)}</h1><p>${escape(copy.intro)}</p>
     <form method="post" action="/api/teacher-application" data-teacher-application
       data-sending="${escape(copy.sending)}" data-success="${escape(copy.success)}"
-      data-invalid="${escape(copy.invalid)}" data-unavailable="${escape(copy.unavailable)}"
+      data-invalid="${escape(copy.invalid)}" data-unavailable="${escape(copy.unavailable)}" data-closed="${escape(copy.closed)}"
       data-unconfirmed="${escape(copy.unconfirmed)}">
       <input type="hidden" name="locale" value="${language}">
       <div class="form-grid">
