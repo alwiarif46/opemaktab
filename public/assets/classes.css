@@ -143,3 +143,14 @@
 .wudu-chart li { padding: 6px; border-block-end: 1px solid var(--panel-border); }
 .wudu-chart li::marker { font-weight: 700; color: var(--maroon); }
 .wudu-arabic { font: 600 1.4rem/2 'Noto Naskh Arabic', serif; }
+
+.rakah-table { width: min(100%, 560px); border-collapse: collapse; text-align: start; }
+.rakah-table caption { text-align: start; font-weight: 700; margin-block-end: 3px; }
+.rakah-table :is(th, td) { text-align: start; border: 1px solid var(--panel-border); padding: 5px 9px; }
+.prayer-words div { padding-block: 6px; border-block-end: 1px solid var(--panel-border); }
+.prayer-words [lang="ar"] { display: block; text-align: start; font: 600 1.25rem/1.8 'Noto Naskh Arabic', serif; }
+.prayer-words dd { margin: 0; }
+@media print {
+  .printable-practice:has(.rakah-table) { break-inside: auto; }
+  .rakah-table tr, .prayer-words div { break-inside: avoid; }
+}
