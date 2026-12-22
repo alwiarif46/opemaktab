@@ -15,6 +15,7 @@ import { shortSurahsPage } from '../content/short-surahs.mjs';
 import { dailyDuasPage } from '../content/daily-duas.mjs';
 import { eatingDuasPage } from '../content/duas-eating.mjs';
 import { sleepingDuasPage } from '../content/duas-sleeping.mjs';
+import { ramadanPage } from '../content/ramadan-plan.mjs';
 import { learnQaidaPage } from '../content/learn-qaida.mjs';
 import { lessonPath, qaidaLessonPage } from '../content/qaida-lesson.mjs';
 import { qaidaLesson1 } from '../content/qaida-lesson-1.mjs';
@@ -195,6 +196,7 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/learn/duas/', ...dailyDuasPage(language, pathFor, escape)],
     ['/learn/duas/eating/', ...eatingDuasPage(language, pathFor, escape)],
     ['/learn/duas/sleeping/', ...sleepingDuasPage(language, pathFor, escape)],
+    ['/learn/ramadan/', ...ramadanPage(language, pathFor, escape)],
     ['/learn/noorani-qaida/', ...learnQaidaPage(language, pathFor, escape, [qaidaLesson1[language], qaidaLesson2[language], qaidaLesson3[language]])],
     [lessonPath(1), ...qaidaLessonPage(1, language, qaidaLesson1, pathFor, escape, true)],
     [lessonPath(2), ...qaidaLessonPage(2, language, qaidaLesson2, pathFor, escape, true)],

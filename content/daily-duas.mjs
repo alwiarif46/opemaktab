@@ -55,7 +55,7 @@ export function dailyDuasPage(language, pathFor, escape) {
         <div class="kalima-grid">
           ${entries.slice(start,end).map(([arabic,url,ref],i)=>{
             const [title,meaning] = meanings[start+i];
-            return `<article class="class-card kalima-card dua-card">
+            return `<article class="class-card kalima-card dua-card" id="dua-${start+i+1}">
               <h4>${escape(title)}</h4>
               <p class="kalima-arabic" lang="ar" dir="rtl">${escape(arabic)}</p>
               <p class="kalima-meaning"><strong>${escape(labels.meaning)}</strong> ${escape(meaning)}</p>
