@@ -1,0 +1,183 @@
+.quiz-topic-list {
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz-page button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.quiz-page .text-link:is(button) {
+  min-height: 44px;
+  padding: 0;
+  color: var(--maroon);
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.quiz-page :is(button, summary):focus-visible,
+.quiz-option:has(input:focus-visible) {
+  outline: 3px solid #945f0f;
+  outline-offset: 3px;
+}
+
+.quiz-form,
+#quiz-questions {
+  max-width: 740px;
+}
+
+.quiz-questions {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  margin: 12px 0 20px;
+  list-style: none;
+}
+
+.quiz-question fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.quiz-question legend {
+  font-weight: 700;
+  margin-block-end: 8px;
+  overflow-wrap: anywhere;
+}
+
+.quiz-question legend span {
+  color: var(--maroon);
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.quiz-option + .quiz-option {
+  margin-block-start: 6px;
+}
+
+.quiz-option:has(input:checked) {
+  background: #f9ebf1;
+  border-color: var(--maroon);
+}
+
+.quiz-option input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--maroon);
+  inline-size: 19px;
+  block-size: 19px;
+}
+
+.quiz-answer {
+  margin-block-start: 12px;
+}
+
+.quiz-answer summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--maroon);
+  cursor: pointer;
+}
+
+.quiz-answer p + p,
+.quiz-answer a {
+  margin-block-start: 8px;
+}
+
+.quiz-answer-key {
+  display: none;
+}
+
+.quiz-score:not(:empty),
+.quiz-share-status:not(:empty),
+.quiz-share-link:not([hidden]) {
+  overflow-wrap: anywhere;
+  margin-block: 10px;
+  padding: 10px 14px;
+  background: white;
+  border: 1px solid var(--line);
+}
+
+.quiz-score:not(:empty) {
+  font-weight: 700;
+}
+
+@media print {
+  body:has(.quiz-page) > :not(main),
+  main:has(.quiz-page) > :not(.quiz-page),
+  .quiz-page :is(.actions, button, .quiz-answer, .quiz-score, .quiz-share-status, .quiz-share-link, .quiz-instructions),
+  .quiz-page header > a {
+    display: none;
+  }
+
+  .quiz-page {
+    width: auto;
+    padding: 0;
+    font-size: 10pt;
+  }
+
+  .quiz-page header h1 {
+    font-size: 20pt;
+  }
+
+  .quiz-page .intro {
+    font-size: 11pt;
+  }
+
+  .quiz-questions {
+    display: block;
+    columns: 2;
+    column-gap: 8mm;
+  }
+
+  .quiz-question {
+    padding: 6pt 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    break-inside: avoid;
+  }
+
+  .quiz-option,
+  .quiz-option:has(input:checked) {
+    min-height: 0;
+    padding: 1pt 0;
+    margin-block-start: 0;
+    background: none;
+    border: 0;
+  }
+
+  .quiz-option input {
+    appearance: none;
+    inline-size: 9pt;
+    block-size: 9pt;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .quiz-answer-key {
+    display: block;
+    break-before: page;
+  }
+
+  .quiz-answer-key li {
+    margin-block-end: 5pt;
+    break-inside: avoid;
+  }
+}
