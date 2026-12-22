@@ -138,3 +138,8 @@
   body[data-kalima-layout=cards] .kalima-grid { grid-template-columns: minmax(0,1fr); }
   body[data-kalima-layout=cards] .kalima-card { border-style: dashed; }
 }
+
+.wudu-chart { display: grid; gap: 5px; padding-inline-start: 25px; }
+.wudu-chart li { padding: 6px; border-block-end: 1px solid var(--panel-border); }
+.wudu-chart li::marker { font-weight: 700; color: var(--maroon); }
+.wudu-arabic { font: 600 1.4rem/2 'Noto Naskh Arabic', serif; }
