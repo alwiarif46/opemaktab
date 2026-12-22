@@ -8,6 +8,8 @@ import { donationThankYou } from '../content/donation-thank-you.mjs';
 import { sponsorship } from '../content/sponsorship.mjs';
 import { donationReports } from '../content/donation-reports.mjs';
 import { sadaqahJariyahPage } from '../content/sadaqah-jariyah.mjs';
+import { quizPage, quizPath } from '../content/quiz-page.mjs';
+import { prophetsQuiz } from '../content/quiz-prophets.mjs';
 import { quizzesPage } from '../content/quizzes.mjs';
 import { learnPage } from '../content/learn.mjs';
 import { sixKalimasPage } from '../content/six-kalimas.mjs';
@@ -56,6 +58,7 @@ import { informationPage } from './information.mjs';
 const output = new URL('../dist/', import.meta.url);
 const publicFiles = new URL('../public/', import.meta.url);
 const origin = 'https://openmaktab.com';
+const quizzes = [prophetsQuiz];
 const languages = {
   en: { name: 'English', prefix: '', direction: 'ltr' },
   ur: { name: 'اردو', prefix: '/ur', direction: 'rtl' },
@@ -195,7 +198,8 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/donate/where-it-goes/', ...givingInformationPage(language, donationReports[language], pathFor, escape)],
     ['/donate/sadaqah-jariyah/', ...sadaqahJariyahPage(language, pathFor, escape)],
     ['/learn/', ...learnPage(language, pathFor, escape)],
-    ['/quizzes/', ...quizzesPage(language, pathFor, escape)],
+    ['/quizzes/', ...quizzesPage(language, pathFor, escape, quizzes)],
+    ...quizzes.map(topic => [quizPath(topic), ...quizPage(topic, language, pathFor, escape)]),
     ['/learn/six-kalimas/', ...sixKalimasPage(language, pathFor, escape)],
     ['/learn/wudu-steps/', ...wuduPage(language, pathFor, escape)],
     ['/learn/how-to-pray/', ...prayerPage(language, pathFor, escape)],
