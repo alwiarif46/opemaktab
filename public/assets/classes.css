@@ -177,3 +177,22 @@
 @media screen and (min-width: 980px) {
   .kalima-grid[data-card-count="3"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
+
+.ramadan-table { width: 100%; margin-block-start: 13px; }
+.ramadan-table thead { background: var(--maroon); color: white; }
+.ramadan-table tr:nth-child(even) { background: #fcf7ef; }
+.ramadan-cards { display: none; }
+.ramadan-page .print-practice { margin-block-start: 9px; }
+@media screen and (max-width: 650px) {
+  .ramadan-table { display: none; }
+  .ramadan-cards { display: grid; gap: 8px; list-style: none; padding: 0; }
+  .ramadan-cards li { background: #fffaf2; padding: 9px 10px; border: 1px solid var(--panel-border); border-radius: 8px; }
+  .ramadan-cards h3 { font: 700 1rem/1.4 var(--body); margin: 0 0 3px; }
+  .ramadan-cards p { margin-block: 4px; }
+  .ramadan-cards a { display: inline-block; padding-block: 5px; }
+}
+@media print {
+  .ramadan-page .printable-practice { break-inside: auto; }
+  .ramadan-table { font-size: 9pt; }
+  .ramadan-table tr { break-inside: avoid; }
+}
