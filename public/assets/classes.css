@@ -159,3 +159,17 @@
 .surah-verses li::marker { color: var(--maroon); font-size: .8em; }
 .surah-tracker { margin-block-end: 12px; table-layout: fixed; }
 .surah-tracker :is(td, th) { overflow-wrap: anywhere; }
+
+.dua-print { margin-block-start: 19px; }
+.dua-print > h2 { margin-block-end: 10px; }
+.dua-group h3 { margin-block: 15px 7px; font: 600 1.45rem/1.3 var(--heading); }
+.dua-card h4 { font: 700 1.08rem/1.4 var(--body); margin: 0; }
+.dua-source { display: inline-block; margin-block-start: 7px; font-size: .86rem; }
+.dua-print .rakah-table td { height: 30px; }
+@media print {
+  .dua-print { break-inside: auto; }
+  .dua-print .kalima-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .dua-card { break-inside: avoid; padding: 6px; font-size: 9pt; }
+  .dua-card .kalima-arabic { font-size: 13pt; line-height: 1.6; }
+  .dua-group h3 { break-after: avoid; }
+}
