@@ -198,3 +198,5 @@
 }
 
 .sadaqah-example h3 { font-size: 1.17rem; }
+
+.qunoot-part { padding-block: 10px; border-block-end: 1px solid var(--panel-border); }
