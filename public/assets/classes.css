@@ -154,3 +154,8 @@
   .printable-practice:has(.rakah-table) { break-inside: auto; }
   .rakah-table tr, .prayer-words div { break-inside: avoid; }
 }
+
+.surah-verses { margin-block: 5px; padding-inline-start: 32px; font: 600 1.38rem/2 'Noto Naskh Arabic', serif; }
+.surah-verses li::marker { color: var(--maroon); font-size: .8em; }
+.surah-tracker { margin-block-end: 12px; table-layout: fixed; }
+.surah-tracker :is(td, th) { overflow-wrap: anywhere; }
