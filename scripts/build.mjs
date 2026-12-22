@@ -8,6 +8,7 @@ import { donationThankYou } from '../content/donation-thank-you.mjs';
 import { sponsorship } from '../content/sponsorship.mjs';
 import { donationReports } from '../content/donation-reports.mjs';
 import { sadaqahJariyahPage } from '../content/sadaqah-jariyah.mjs';
+import { quizzesPage } from '../content/quizzes.mjs';
 import { learnPage } from '../content/learn.mjs';
 import { sixKalimasPage } from '../content/six-kalimas.mjs';
 import { wuduPage } from '../content/wudu-steps.mjs';
@@ -134,7 +135,8 @@ function page(language, path, copy, body) {
   <link rel="alternate" hreflang="x-default" href="${origin + path}">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">
-  ${(path.startsWith('/classes/') || path.startsWith('/donate/') || path.startsWith('/learn/') || ['/timetable/', '/teachers/', '/teach/', '/about/', '/refunds/', '/learn/'].includes(path)) ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
+  ${(path.startsWith('/classes/') || path.startsWith('/donate/') || path.startsWith('/learn/') || path.startsWith('/quizzes/') || ['/timetable/', '/teachers/', '/teach/', '/about/', '/refunds/', '/learn/'].includes(path)) ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
+  ${path.startsWith('/quizzes/') ? '<link rel="stylesheet" href="/assets/quiz.css">' : ''}
   ${path === '/syllabus/' ? '<link rel="stylesheet" href="/assets/syllabus.css">' : ''}
   <script type="application/ld+json">${structuredData(path, origin + pathFor(language, path), copy.title)}</script>
 </head>
@@ -193,6 +195,7 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/donate/where-it-goes/', ...givingInformationPage(language, donationReports[language], pathFor, escape)],
     ['/donate/sadaqah-jariyah/', ...sadaqahJariyahPage(language, pathFor, escape)],
     ['/learn/', ...learnPage(language, pathFor, escape)],
+    ['/quizzes/', ...quizzesPage(language, pathFor, escape)],
     ['/learn/six-kalimas/', ...sixKalimasPage(language, pathFor, escape)],
     ['/learn/wudu-steps/', ...wuduPage(language, pathFor, escape)],
     ['/learn/how-to-pray/', ...prayerPage(language, pathFor, escape)],
