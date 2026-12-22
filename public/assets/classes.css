@@ -110,3 +110,31 @@
 @media screen and (max-width: 540px) {
   .qaida-lesson .practice-letters { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+.kalima-review { margin-block: 18px 12px; color: var(--muted); }
+.kalima-index { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); margin-block: 12px 18px; }
+.kalima-grid { display: grid; gap: 12px; grid-template-columns: repeat(2,minmax(0,1fr)); margin-block-end: 20px; }
+.kalima-card h2 { font-size: 1.4rem; }
+.kalima-card .kalima-arabic { font: 600 1.68rem/2 'Noto Naskh Arabic', serif; color: var(--ink); margin-block: 7px; overflow-wrap: anywhere; }
+.kalima-transliteration { font-size: .9rem; margin-block: 7px; overflow-wrap: anywhere; }
+.kalima-card .kalima-meaning { color: var(--ink); }
+.kalima-use { margin-block: 6px; }
+.kalima-card summary { min-height: 44px; padding-block: 8px; cursor: pointer; font-weight: 700; color: var(--maroon); }
+.kalima-card dl { margin: 0; }
+.kalima-card dl div { padding-block: 4px; border-block-start: 1px solid var(--panel-border); }
+.kalima-card dt { text-align: start; font: 600 1.2rem/1.7 'Noto Naskh Arabic', serif; }
+.kalima-card dd { margin: 0; }
+@media (max-width: 760px) { .kalima-grid { grid-template-columns: minmax(0,1fr); } }
+@media print {
+  body[data-kalima-layout] > :not(main),
+  body[data-kalima-layout] main > :not(.kalima-page),
+  body[data-kalima-layout] .kalima-page > :not(header, .kalima-grid),
+  body[data-kalima-layout] .kalima-page :is(.actions, .intro, details, .kalima-use, .kalima-transliteration) { display: none; }
+  body[data-kalima-layout] .kalima-page { width: 100%; padding: 0; }
+  body[data-kalima-layout] .kalima-card { break-inside: avoid; padding: 7px; }
+  body[data-kalima-layout] .kalima-card .kalima-arabic { font-size: 13pt; line-height: 1.65; }
+  body[data-kalima-layout=poster] .kalima-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body[data-kalima-layout=poster] .kalima-meaning { font-size: 8pt; }
+  body[data-kalima-layout=cards] .kalima-grid { grid-template-columns: minmax(0,1fr); }
+  body[data-kalima-layout=cards] .kalima-card { border-style: dashed; }
+}

@@ -8,6 +8,7 @@ import { donationThankYou } from '../content/donation-thank-you.mjs';
 import { sponsorship } from '../content/sponsorship.mjs';
 import { donationReports } from '../content/donation-reports.mjs';
 import { learnPage } from '../content/learn.mjs';
+import { sixKalimasPage } from '../content/six-kalimas.mjs';
 import { learnQaidaPage } from '../content/learn-qaida.mjs';
 import { lessonPath, qaidaLessonPage } from '../content/qaida-lesson.mjs';
 import { qaidaLesson1 } from '../content/qaida-lesson-1.mjs';
@@ -181,6 +182,7 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/donate/sponsor-a-class/', ...givingInformationPage(language, sponsorship[language], pathFor, escape)],
     ['/donate/where-it-goes/', ...givingInformationPage(language, donationReports[language], pathFor, escape)],
     ['/learn/', ...learnPage(language, pathFor, escape)],
+    ['/learn/six-kalimas/', ...sixKalimasPage(language, pathFor, escape)],
     ['/learn/noorani-qaida/', ...learnQaidaPage(language, pathFor, escape, [qaidaLesson1[language], qaidaLesson2[language], qaidaLesson3[language]])],
     [lessonPath(1), ...qaidaLessonPage(1, language, qaidaLesson1, pathFor, escape, true)],
     [lessonPath(2), ...qaidaLessonPage(2, language, qaidaLesson2, pathFor, escape, true)],
