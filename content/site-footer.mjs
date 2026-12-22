@@ -6,7 +6,7 @@ const navigation = {
     description: 'Free live Quran and Islamic studies for children ages 4–16.',
     groups: [
       ['Learn', ['Free lessons', 'Live classes', 'Class timetable', 'Syllabus']],
-      ['Open Maktab', ['About us', 'What is a maktab?', 'Child safety', 'Parent FAQ']],
+      ['Open Maktab', ['About us', 'What is a maktab?', 'Child safety', 'Parent FAQ', 'Parent blog']],
       ['Get involved', ['Teach with us', 'Why classes are free', 'Support free classes', 'Contact us']]
     ],
     policies: ['Privacy', 'Terms']
@@ -16,7 +16,7 @@ const navigation = {
     description: '۴ سے ۱۶ سال کے بچوں کے لیے قرآن اور اسلامیات کی مفت براہِ راست کلاسیں۔',
     groups: [
       ['سیکھیں', ['مفت اسباق', 'براہِ راست کلاسیں', 'کلاسوں کا شیڈول', 'نصاب']],
-      ['اوپن مکتب', ['ہمارا تعارف', 'مکتب کیا ہے؟', 'بچوں کی حفاظت', 'والدین کے سوالات']],
+      ['اوپن مکتب', ['ہمارا تعارف', 'مکتب کیا ہے؟', 'بچوں کی حفاظت', 'والدین کے سوالات', 'والدین کا بلاگ']],
       ['حصہ لیں', ['ہمارے ساتھ پڑھائیں', 'کلاسیں مفت کیوں ہیں؟', 'مفت کلاسوں کی مدد کریں', 'رابطہ کریں']]
     ],
     policies: ['رازداری', 'شرائط']
@@ -26,7 +26,7 @@ const navigation = {
     description: '4 से 16 साल के बच्चों के लिए मुफ़्त लाइव क़ुरआन और इस्लामी तालीम।',
     groups: [
       ['सीखें', ['मुफ़्त पाठ', 'लाइव कक्षाएँ', 'कक्षा का समय', 'पाठ्यक्रम']],
-      ['ओपन मकतब', ['हमारे बारे में', 'मकतब क्या है?', 'बच्चों की सुरक्षा', 'माता-पिता के सवाल']],
+      ['ओपन मकतब', ['हमारे बारे में', 'मकतब क्या है?', 'बच्चों की सुरक्षा', 'माता-पिता के सवाल', 'माता-पिता का ब्लॉग']],
       ['साथ जुड़ें', ['हमारे साथ पढ़ाएँ', 'कक्षाएँ मुफ़्त क्यों हैं?', 'मुफ़्त कक्षाओं में मदद करें', 'संपर्क करें']]
     ],
     policies: ['गोपनीयता', 'शर्तें']
@@ -45,7 +45,7 @@ const navigation = {
 
 const paths = [
   ['/learn/', '/classes/', '/timetable/', '/syllabus/'],
-  ['/about/', '/what-is-a-maktab/', '/child-safety/', '/faq/'],
+  ['/about/', '/what-is-a-maktab/', '/child-safety/', '/faq/', '/blog/'],
   ['/teach/', '/why-free/', '/donate/', '/contact/']
 ];
 const germanPaths = [
