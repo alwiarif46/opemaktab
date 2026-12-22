@@ -1,19 +1,5 @@
-import { randomUUID } from 'node:crypto';
-import { DatabaseSync } from 'node:sqlite';
-import { resolve, sep } from 'node:path';
-
-export function openPrivateDatabase(filename, dist) {
-  if (!filename) return null;
-  const databasePath = resolve(filename);
-  if (databasePath === dist || databasePath.startsWith(dist + sep)) {
-    throw new Error('Application databases must be outside dist/.');
-  }
-  process.umask(0o077);
-  const db = new DatabaseSync(databasePath);
-  db.exec('PRAGMA busy_timeout = 5000');
-  return db;
-}
-
+// Shared by the Node server and the Cloudflare Pages Functions, so this file
+// must only use web-standard APIs.
 export function requiredFields(form, limits, multiline) {
   const data = {};
   for (const [key, max] of Object.entries(limits)) {
@@ -27,56 +13,61 @@ export function requiredFields(form, limits, multiline) {
 
 export const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value);
 
-export async function receiveLocalizedApplication(req, res, {
-  messages, siteOrigin, validate, store, maxBytes = 8192
-}) {
-  let locale = 'en';
-  const respond = (status, field) => {
-    const wantsJson = req.headers.accept?.includes('application/json');
-    res.writeHead(status, {
-      'Content-Type': wantsJson ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8',
-      'Cache-Control': 'no-store'
-    });
-    res.end(wantsJson ? JSON.stringify({ status: field }) : messages[locale][field]);
-  };
+const json = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
-  if (!req.headers['content-type']?.startsWith('application/x-www-form-urlencoded')) {
-    respond(400, 'invalid');
-    return;
-  }
-  if (req.headers['sec-fetch-site'] === 'cross-site' || (siteOrigin && req.headers.origin !== siteOrigin)) {
-    respond(403, 'invalid');
-    return;
-  }
-
+async function readBody(request, maxBytes) {
+  if (Number(request.headers.get('content-length')) > maxBytes) return null;
+  const decoder = new TextDecoder();
   let size = 0;
-  const chunks = [];
-  for await (const chunk of req) {
-    size += chunk.length;
-    if (size <= maxBytes) chunks.push(chunk);
+  let text = '';
+  for await (const chunk of request.body ?? []) {
+    size += chunk.byteLength;
+    if (size > maxBytes) return null;
+    text += decoder.decode(chunk, { stream: true });
   }
-  if (size > maxBytes) {
-    respond(413, 'invalid');
-    return;
+  return text + decoder.decode();
+}
+
+// `store` is null while an application form is closed. GET tells the page
+// whether the form is open; POST validates and saves one application.
+export async function handleApplication(request, { messages, validate, maxBytes = 8192 }, { store, siteOrigin }) {
+  if (request.method === 'GET') return json(200, { open: Boolean(store) });
+  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'GET, POST' } });
+
+  let locale = 'en';
+  const respond = (status, field) => request.headers.get('accept')?.includes('application/json')
+    ? json(status, { status: field })
+    : new Response(messages[locale][field], {
+      status,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
+    });
+
+  if (!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')) {
+    return respond(400, 'invalid');
   }
-  const form = new URLSearchParams(Buffer.concat(chunks).toString('utf8'));
+  if (request.headers.get('sec-fetch-site') === 'cross-site' ||
+      (siteOrigin && request.headers.get('origin') !== siteOrigin)) {
+    return respond(403, 'invalid');
+  }
+  const body = await readBody(request, maxBytes);
+  if (body === null) return respond(413, 'invalid');
+
+  const form = new URLSearchParams(body);
   if (Object.hasOwn(messages, form.get('locale'))) locale = form.get('locale');
+  if (!store) return respond(503, 'unavailable');
   const data = validate(form);
   const requestId = form.get('requestId');
   if (!data || form.get('consent') !== 'yes' ||
       (requestId && !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(requestId))) {
-    respond(400, 'invalid');
-    return;
-  }
-  if (!store) {
-    respond(503, 'unavailable');
-    return;
+    return respond(400, 'invalid');
   }
   try {
-    store({ ...data, locale, requestId: requestId || randomUUID() });
-    respond(201, 'success');
+    await store({
+      ...data, locale, requestId: requestId || crypto.randomUUID(), receivedAt: new Date().toISOString()
+    });
+    return respond(201, 'success');
   } catch {
     console.error('The application store could not save a submission.');
-    respond(503, 'unavailable');
+    return respond(503, 'unavailable');
   }
 }

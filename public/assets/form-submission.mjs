@@ -3,6 +3,18 @@ export function bindApplication(form) {
   const waiting = form.querySelector('[data-waiting]');
   const submit = form.querySelector('button[type="submit"]');
   let requestId;
+
+  // Tell visitors before they start typing if applications are closed.
+  fetch(form.action, { headers: { Accept: 'application/json' } })
+    .then((response) => response.ok ? response.json() : null)
+    .then((result) => {
+      if (result?.open !== false) return;
+      for (const control of form.elements) control.disabled = true;
+      status.textContent = form.dataset.closed;
+      form.prepend(status);
+    })
+    .catch(() => {}); // The form still reports its own errors when submitted.
+
   form.addEventListener('input', () => { requestId = undefined; });
 
   form.addEventListener('submit', async (event) => {

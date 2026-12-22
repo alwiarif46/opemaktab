@@ -3,8 +3,11 @@ import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { openRegistrationStore, receiveRegistration } from './registration.mjs';
-import { openTeacherApplicationStore, receiveTeacherApplication } from './teacher-applications.mjs';
+import { Readable } from 'node:stream';
+import { handleApplication } from './application-core.mjs';
+import { parentRegistration } from './registration.mjs';
+import { openSqliteStore } from './sqlite-store.mjs';
+import { teacherApplications } from './teacher-applications.mjs';
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
 const port = Number(process.env.PORT ?? 3000);
@@ -16,12 +19,24 @@ const teacherOrigin = process.env.TEACHER_APPLICATION_ORIGIN;
 if (process.env.TEACHER_APPLICATION_DB && !teacherOrigin) {
   throw new Error('Set TEACHER_APPLICATION_ORIGIN before enabling teacher application storage.');
 }
-const store = openRegistrationStore(process.env.REGISTRATION_DB, dist);
-const teacherStore = openTeacherApplicationStore(process.env.TEACHER_APPLICATION_DB, dist);
+const store = openSqliteStore(process.env.REGISTRATION_DB, dist, parentRegistration);
+const teacherStore = openSqliteStore(process.env.TEACHER_APPLICATION_DB, dist, teacherApplications);
 const applications = new Map([
-  ['/api/registration', [receiveRegistration, { store, siteOrigin }]],
-  ['/api/teacher-application', [receiveTeacherApplication, { store: teacherStore, siteOrigin: teacherOrigin }]]
+  ['/api/registration', [parentRegistration, { store, siteOrigin }]],
+  ['/api/teacher-application', [teacherApplications, { store: teacherStore, siteOrigin: teacherOrigin }]]
 ]);
+
+async function serveApplication(req, res, path) {
+  const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
+  const request = new Request(new URL(path, 'http://localhost'), {
+    method: req.method,
+    headers: Object.entries(req.headers).flatMap(([name, value]) => [value].flat().map((item) => [name, item])),
+    ...(hasBody && { body: Readable.toWeb(req), duplex: 'half' })
+  });
+  const response = await handleApplication(request, ...applications.get(path));
+  res.writeHead(response.status, Object.fromEntries(response.headers));
+  res.end(await response.text());
+}
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -42,10 +57,9 @@ createServer(async (req, res) => {
     return;
   }
 
-  if (req.method === 'POST' && applications.has(path)) {
-    const [receive, options] = applications.get(path);
+  if (applications.has(path)) {
     try {
-      await receive(req, res, options);
+      await serveApplication(req, res, path);
     } catch {
       if (!res.headersSent) res.writeHead(500).end();
     }

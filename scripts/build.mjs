@@ -58,6 +58,7 @@ import { childSafety } from '../content/child-safety.mjs';
 import { contact } from '../content/contact.mjs';
 import { privacy } from '../content/privacy.mjs';
 import { terms } from '../content/terms.mjs';
+import { notFoundPage } from '../content/not-found.mjs';
 import { informationPage } from './information.mjs';
 
 const output = new URL('../dist/', import.meta.url);
@@ -161,7 +162,7 @@ function page(language, path, copy, body) {
     </nav>
     ${link(pathFor(language, '/join/'), home.join, 'button header-join')}
   </header>
-  <main id="main">${body}${path === '/faq/' ? '' : paragraphGuide(path, language, escape)}</main>
+  <main id="main">${body}${path === '/faq/' || copy.noGuide ? '' : paragraphGuide(path, language, escape)}</main>
   ${siteFooter(language, { path, pathFor, escape, nonprofit: home.nonprofit })}
 </body>
 </html>
@@ -232,5 +233,8 @@ const germanDirectory = new URL('.' + germanPath, output);
 await mkdir(germanDirectory, { recursive: true });
 await writeFile(new URL('index.html', germanDirectory), germanLanding(origin, paragraphGuide, structuredData, escape));
 indexedUrls.push(origin + germanPath);
+await writeFile(new URL('404.html', output), page('en', '/', {
+  title: 'Page not found | Open Maktab', description: 'This page does not exist.', noindex: true, noGuide: true
+}, notFoundPage(pathFor, escape)));
 await writeSearchFiles(output, indexedUrls);
 console.log('Built the English, Urdu and Hindi pages in dist/.');
