@@ -12,6 +12,7 @@ import { learnPage } from '../content/learn.mjs';
 import { sixKalimasPage } from '../content/six-kalimas.mjs';
 import { wuduPage } from '../content/wudu-steps.mjs';
 import { prayerPage } from '../content/how-to-pray.mjs';
+import { girlsPrayerPage } from '../content/girls-prayer.mjs';
 import { qunootPage } from '../content/dua-qunoot.mjs';
 import { shortSurahsPage } from '../content/short-surahs.mjs';
 import { dailyDuasPage } from '../content/daily-duas.mjs';
@@ -195,6 +196,7 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/learn/six-kalimas/', ...sixKalimasPage(language, pathFor, escape)],
     ['/learn/wudu-steps/', ...wuduPage(language, pathFor, escape)],
     ['/learn/how-to-pray/', ...prayerPage(language, pathFor, escape)],
+    ['/learn/how-to-pray/girls/', ...girlsPrayerPage(language, pathFor, escape)],
     ['/learn/dua-qunoot/', ...qunootPage(language, pathFor, escape)],
     ['/learn/short-surahs/', ...shortSurahsPage(language, pathFor, escape)],
     ['/learn/duas/', ...dailyDuasPage(language, pathFor, escape)],
