@@ -51,7 +51,7 @@ export function germanLanding(origin, guide, structuredData, escape) {
     ${registrationPage('de', registration.de, (_language, path) => path ?? germanPath, escape, { headingLevel: 2, id: 'anmelden' })}
     ${guide('/german/', 'de', escape)}
   </main>
-  ${siteFooter('de', { path: '/', pathFor: (locale) => locale === 'en' ? '/' : `/${locale}/`, escape, nonprofit: 'Gemeinnützige Organisation in den USA' })}
+  ${siteFooter('de', { path: '/', pathFor: (locale) => locale === 'en' ? '/' : `/${locale}/`, escape, nonprofit: 'Nonprofit-Organisation in den USA' })}
 </body>
 </html>`;
 }

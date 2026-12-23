@@ -8,7 +8,7 @@ export const pages = {
     intro: 'Open Maktab offers free live online Quran and Islamic studies classes for children ages 4–16. Start with a lesson at home or join a small group with a teacher.',
     join: 'Join a free class', browse: 'Browse free lessons', how: 'How it works', safety: 'Child safety',
     resources: 'Find a free lesson', contents: 'On this page', questions: 'Common questions',
-    nonprofit: 'A US 501(c)(3) nonprofit',
+    nonprofit: 'A US nonprofit',
     launch: 'Classes are scheduled to start on 15 January 2027. Places are limited to 100 children at launch.',
     cards: [
       { label: 'Quran reading', title: 'Noorani Qaida', description: 'Begin with Arabic letters and their sounds, then practise joining letters and reading short words.' },
@@ -34,7 +34,7 @@ export const pages = {
       ] },
       { id: 'free', title: 'Why classes are free', paragraphs: [
         'Classes are free forever. There is no fee, no trial and no card to join. Donations cover the cost of teaching and running the programme. A monthly gift of $15 covers the budgeted cost for one child.',
-        'As a US 501(c)(3) nonprofit, Open Maktab plans to report income and spending every three months. Families can also help by passing along the free learning materials to a parent, homeschool group or local maktab.'
+        'As a US nonprofit, Open Maktab plans to report income and spending every three months. Families can also help by passing along the free learning materials to a parent, homeschool group or local maktab.'
       ] }
     ],
     faq: [
@@ -55,7 +55,7 @@ export const pages = {
     intro: 'اوپن مکتب میں ۴ سے ۱۶ سال کے بچوں کے لیے قرآن اور اسلامیات کی مفت آن لائن کلاسیں ہیں۔ گھر پر کسی سبق سے آغاز کریں یا استاد کے ساتھ چھوٹے گروپ میں شامل ہوں۔',
     join: 'مفت کلاس میں شامل ہوں', browse: 'مفت اسباق دیکھیں', how: 'طریقۂ کار', safety: 'بچوں کی حفاظت',
     resources: 'مفت سبق منتخب کریں', contents: 'اس صفحے پر', questions: 'عام سوالات',
-    nonprofit: 'امریکہ کی 501(c)(3) غیر منافع بخش تنظیم',
+    nonprofit: 'امریکہ کی غیر منافع بخش تنظیم',
     launch: 'کلاسیں ۱۵ جنوری ۲۰۲۷ کو شروع ہونے کا منصوبہ ہے۔ آغاز میں زیادہ سے زیادہ ۱۰۰ بچوں کے لیے جگہ ہے۔',
     cards: [
       { label: 'قرآن پڑھنا', title: 'نورانی قاعدہ', description: 'عربی حروف اور ان کی آوازوں سے آغاز کریں، پھر حروف جوڑنے اور چھوٹے الفاظ پڑھنے کی مشق کریں۔' },
@@ -81,7 +81,7 @@ export const pages = {
       ] },
       { id: 'free', title: 'کلاسیں مفت کیوں ہیں؟', paragraphs: [
         'کلاسیں ہمیشہ مفت ہیں۔ شامل ہونے کے لیے فیس، آزمائشی مدت یا کارڈ درکار نہیں۔ عطیات تدریس اور پروگرام کے اخراجات پورے کرتے ہیں۔ ۱۵ امریکی ڈالر کا ماہانہ عطیہ ایک بچے کا متوقع خرچ پورا کرتا ہے۔',
-        'اوپن مکتب ایک امریکی 501(c)(3) غیر منافع بخش تنظیم ہے۔ ہر تین ماہ بعد آمدنی اور اخراجات کی رپورٹ جاری کرنے کا منصوبہ ہے۔ خاندان مفت تعلیمی مواد دوسرے والدین، گھریلو تعلیمی گروپوں یا مقامی مکاتب تک پہنچا سکتے ہیں۔'
+        'اوپن مکتب ایک امریکی غیر منافع بخش تنظیم ہے۔ ہر تین ماہ بعد آمدنی اور اخراجات کی رپورٹ جاری کرنے کا منصوبہ ہے۔ خاندان مفت تعلیمی مواد دوسرے والدین، گھریلو تعلیمی گروپوں یا مقامی مکاتب تک پہنچا سکتے ہیں۔'
       ] }
     ],
     faq: [
@@ -102,7 +102,7 @@ export const pages = {
     intro: 'ओपन मकतब में 4 से 16 साल के बच्चों के लिए क़ुरआन और इस्लामी तालीम की मुफ़्त लाइव ऑनलाइन कक्षाएँ हैं। घर पर किसी पाठ से शुरुआत करें या शिक्षक के साथ एक छोटे समूह में जुड़ें।',
     join: 'मुफ़्त कक्षा में जुड़ें', browse: 'मुफ़्त पाठ देखें', how: 'कैसे चलता है', safety: 'बच्चों की सुरक्षा',
     resources: 'एक मुफ़्त पाठ चुनें', contents: 'इस पृष्ठ पर', questions: 'आम सवाल',
-    nonprofit: 'अमेरिका की 501(c)(3) गैर-लाभकारी संस्था',
+    nonprofit: 'अमेरिका की गैर-लाभकारी संस्था',
     launch: 'कक्षाएँ 15 जनवरी 2027 से शुरू करने की योजना है। शुरुआत में अधिकतम 100 बच्चों के लिए जगह है।',
     cards: [
       { label: 'क़ुरआन पढ़ना', title: 'नूरानी क़ायदा', description: 'अरबी अक्षरों और उनकी आवाज़ों से शुरू करें। फिर अक्षर जोड़कर छोटे शब्द पढ़ने का अभ्यास करें।' },
@@ -128,7 +128,7 @@ export const pages = {
       ] },
       { id: 'free', title: 'कक्षाएँ मुफ़्त क्यों हैं?', paragraphs: [
         'कक्षाएँ हमेशा मुफ़्त हैं। जुड़ने के लिए कोई फ़ीस, ट्रायल या कार्ड नहीं चाहिए। दान से पढ़ाने और कार्यक्रम चलाने का ख़र्च पूरा होता है। हर महीने 15 अमेरिकी डॉलर का दान एक बच्चे का अनुमानित ख़र्च पूरा करता है।',
-        'ओपन मकतब अमेरिका की 501(c)(3) गैर-लाभकारी संस्था है। हर तीन महीने में आय और ख़र्च की रिपोर्ट प्रकाशित करने की योजना है। परिवार मुफ़्त सामग्री दूसरे माता-पिता, घर पर पढ़ाने वाले समूहों या स्थानीय मकतबों के साथ साझा कर सकते हैं।'
+        'ओपन मकतब अमेरिका की गैर-लाभकारी संस्था है। हर तीन महीने में आय और ख़र्च की रिपोर्ट प्रकाशित करने की योजना है। परिवार मुफ़्त सामग्री दूसरे माता-पिता, घर पर पढ़ाने वाले समूहों या स्थानीय मकतबों के साथ साझा कर सकते हैं।'
       ] }
     ],
     faq: [
