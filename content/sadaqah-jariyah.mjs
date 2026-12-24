@@ -49,7 +49,7 @@ export function sadaqahJariyahPage(language, pathFor, escape) {
     </section>
     <section class="class-tracks">
       <h2>${escape(labels.examples)}</h2>
-      <div class="class-grid">${examples[language].map(([title,meaning])=>`<article class="class-card sadaqah-example"><h3>${escape(title)}</h3><p>${escape(meaning)}</p></article>`).join('')}</div>
+      <div class="class-grid">${examples[language].map(([entry])=>entry.split('\n')).map(([title,meaning])=>`<article class="class-card sadaqah-example"><h3>${escape(title)}</h3><p>${escape(meaning)}</p></article>`).join('')}</div>
     </section>
     <p>${escape(labels.review)}</p>
     <section class="course-references"><h2>${escape(labels.source)}</h2><ul>
