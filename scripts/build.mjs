@@ -1,6 +1,6 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { pages } from '../content/home.mjs';
-import { siteFooter } from '../content/site-footer.mjs';
+import { footerLabels, siteFooter } from '../content/site-footer.mjs';
 import { donate, donatePage } from '../content/donate.mjs';
 import { givingInformationPage } from '../content/giving-information.mjs';
 import { refunds } from '../content/refunds.mjs';
@@ -47,6 +47,7 @@ import { aboutPage } from '../content/about.mjs';
 import { maktabPage } from '../content/maktab.mjs';
 import { faqPage } from '../content/faq.mjs';
 import { germanLanding, germanPath } from '../content/german-landing.mjs';
+import { breadcrumbNames, breadcrumbTrail } from './breadcrumbs.mjs';
 import { paragraphGuide } from './editorial.mjs';
 import { shareTags, structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
@@ -128,7 +129,7 @@ function homepage(language, copy) {
     </div>`;
 }
 
-function page(language, path, copy, body) {
+function page(language, path, copy, body, names) {
   const home = pages[language];
   const { direction } = languages[language];
   return `<!doctype html>
@@ -149,7 +150,7 @@ function page(language, path, copy, body) {
   ${(path.startsWith('/classes/') || path.startsWith('/donate/') || path.startsWith('/learn/') || path.startsWith('/quizzes/') || ['/timetable/', '/teachers/', '/teach/', '/about/', '/refunds/', '/learn/', '/blog/'].includes(path)) ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
   ${path.startsWith('/quizzes/') ? '<link rel="stylesheet" href="/assets/quiz.css">' : ''}
   ${path === '/syllabus/' ? '<link rel="stylesheet" href="/assets/syllabus.css">' : ''}
-  <script type="application/ld+json">${structuredData(path, origin + pathFor(language, path), copy.title)}</script>
+  <script type="application/ld+json">${structuredData(path, origin + pathFor(language, path), breadcrumbTrail(path, names, (route) => origin + pathFor(language, route)))}</script>
 </head>
 <body>
   ${link('#main', home.skip, 'skip')}
@@ -224,11 +225,19 @@ for (const [language, copy] of Object.entries(pages)) {
     [lessonPath(2), ...qaidaLessonPage(2, language, qaidaLesson2, pathFor, escape, true)],
     [lessonPath(3), ...qaidaLessonPage(3, language, qaidaLesson3, pathFor, escape)]
   ];
+  const names = breadcrumbNames(localizedPages, {
+    ...footerLabels(language),
+    '/donate/': donate[language].nav,
+    '/learn/noorani-qaida/': copy.cards[0].title,
+    '/learn/wudu-steps/': copy.cards[1].title,
+    '/learn/duas/': copy.cards[2].title,
+    ...Object.fromEntries(classIndex[language].tracks.map(([slug, title]) => [`/classes/${slug}/`, title]))
+  }, language);
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));
     const directory = new URL('.' + pathFor(language, path), output);
     await mkdir(directory, { recursive: true });
-    await writeFile(new URL('index.html', directory), page(language, path, metadata, body));
+    await writeFile(new URL('index.html', directory), page(language, path, metadata, body, names));
   }
 }
 const germanDirectory = new URL('.' + germanPath, output);
@@ -237,6 +246,6 @@ await writeFile(new URL('index.html', germanDirectory), germanLanding(origin, pa
 indexedUrls.push(origin + germanPath);
 await writeFile(new URL('404.html', output), page('en', '/', {
   title: 'Page not found | Open Maktab', description: 'This page does not exist.', noindex: true, noGuide: true
-}, notFoundPage(pathFor, escape)));
+}, notFoundPage(pathFor, escape), new Map()));
 await writeSearchFiles(output, indexedUrls);
 console.log('Built the English, Urdu and Hindi pages in dist/.');

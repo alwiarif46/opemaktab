@@ -3,7 +3,7 @@ const references = ['https://quran.com/al-maidah/6', 'https://sunnah.com/bukhari
 
 const wudu = {
   en: {
-    title: 'Wudu Steps for Kids: How to Perform Wudu (Hanafi) | Open Maktab',
+    title: 'Wudu Steps for Kids: How to Perform Wudu (Hanafi)',
     description: 'Learn the Hanafi wudu steps in order with a printable chart, the four obligatory acts, washing counts and family practice tips.',
     heading: 'Wudu steps for kids', intro: 'Wudu is the ritual washing for prayer. Follow this Hanafi learning chart to practise washing the face, arms and feet and wiping the head.',
     chart: 'The wudu sequence', print: 'Print the wudu chart', classes: 'Explore Islamic studies', prayer: 'Learn how to pray', quiz: 'Try the wudu quiz',

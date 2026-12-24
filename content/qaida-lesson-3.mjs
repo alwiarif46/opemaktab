@@ -1,6 +1,6 @@
 export const qaidaLesson3 = {
   en: {
-    title: 'Noorani Qaida Lesson 3: Daal, Dhaal, Raa and Zaay | Open Maktab',
+    title: 'Noorani Qaida Lesson 3: Daal, Dhaal, Raa and Zaay',
     description: 'Practise two families of Arabic letter shapes in Noorani Qaida Lesson 3, with questions and a printable chart for daal, dhaal, raa and zaay.',
     heading: 'Noorani Qaida Lesson 3: two pairs of letters',
     intro: 'Compare daal with dhaal and raa with zaay. Check the outline to find the letter family, then check for a dot above.',

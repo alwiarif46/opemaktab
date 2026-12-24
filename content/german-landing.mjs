@@ -24,7 +24,7 @@ export function germanLanding(origin, guide, structuredData, shareTags, escape) 
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">
   <link rel="stylesheet" href="/assets/classes.css">
-  <script type="application/ld+json">${structuredData('/', origin + germanPath, germanTitle)}</script>
+  <script type="application/ld+json">${structuredData('/', origin + germanPath)}</script>
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt</a>

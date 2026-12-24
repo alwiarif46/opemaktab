@@ -3,7 +3,7 @@ import examples from './sadaqah-examples.json' with { type: 'json' };
 const references = ['https://sunnah.com/muslim:1631','https://sunnah.com/bukhari:2737','https://sunnah.com/bukhari:1388','https://quran.com/at-tawbah/60'];
 const copy = {
   en: {
-    title: 'Sadaqah Jariyah: Meaning, 15 Examples and How to Give | Open Maktab',
+    title: 'Sadaqah Jariyah: Meaning, 15 Examples and How to Give',
     description: 'Learn what sadaqah jariyah means, read the hadith, compare it with sadaqah and zakat, and explore 15 ways to support lasting benefit.',
     heading: 'Sadaqah jariyah: charity that keeps helping',
     intro: 'Sadaqah jariyah is charity that continues to benefit people after it is given. See what the hadith says, compare giving options and explore 15 examples.',

@@ -4,7 +4,7 @@ const references = ['https://quran.com/al-baqarah/144','https://sunnah.com/bukha
 
 const copy = {
   en: {
-    title: 'How to Pray Salah for Kids: Hanafi Steps and Rakahs | Open Maktab',
+    title: 'How to Pray Salah for Kids: Hanafi Steps and Rakahs',
     description: 'Learn Hanafi salah with a two-rakah practice guide, daily fard rakah counts, key Arabic phrases and a printable guide for families.',
     heading: 'How to pray salah', intro: 'Learn the order of a two-rakah prayer with this Hanafi practice guide. Check how many obligatory rakahs are in each daily prayer.',
     print: 'Print the prayer guide', wudu: 'Learn the steps of wudu', qunoot: 'Read dua qunoot', quiz: 'Try the salah quiz', girls: 'Hanafi prayer guide for girls', chart: 'Practise two rakahs in order',

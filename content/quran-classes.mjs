@@ -1,6 +1,6 @@
 export const quranClasses = {
   en: {
-    title: 'Free Online Quran Classes for Kids with Tajweed | Open Maktab',
+    title: 'Free Online Quran Classes for Kids with Tajweed',
     description: 'Free live online Quran classes for children ages 4–16. Start with Noorani Qaida or progress to Quran reading, tajweed and memorising short surahs.',
     heading: 'Free online Quran classes for kids',
     intro: 'Children ages 4–16 read and practise with a teacher in live online sessions. Begin with Arabic letters or build on existing reading and tajweed skills.',
@@ -16,7 +16,7 @@ export const quranClasses = {
     links: [['/classes/noorani-qaida/', 'Noorani Qaida classes'], ['/how-it-works/', 'How live classes work'], ['/waiting-list/', 'How the waiting list works']]
   },
   ur: {
-    title: 'بچوں کے لیے تجوید کے ساتھ مفت آن لائن قرآن کلاسیں | اوپن مکتب',
+    title: 'بچوں کے لیے تجوید کے ساتھ مفت آن لائن قرآن کلاسیں',
     description: '۴ سے ۱۶ سال کے بچوں کے لیے مفت آن لائن قرآن کلاسیں۔ نورانی قاعدے سے آغاز کریں یا قرآن خوانی، تجوید اور چھوٹی سورتیں یاد کرنے کی مشق کریں۔',
     heading: 'بچوں کے لیے مفت آن لائن قرآن کلاسیں',
     intro: '۴ سے ۱۶ سال کے بچے براہِ راست آن لائن کلاس میں استاد کے ساتھ پڑھتے اور مشق کرتے ہیں۔ عربی حروف سے آغاز کریں یا قرآن خوانی اور تجوید میں آگے بڑھیں۔',
@@ -32,7 +32,7 @@ export const quranClasses = {
     links: [['/classes/noorani-qaida/', 'نورانی قاعدہ کلاسیں'], ['/how-it-works/', 'آن لائن کلاس کا طریقۂ کار'], ['/waiting-list/', 'انتظار کی فہرست کا طریقہ']]
   },
   hi: {
-    title: 'बच्चों के लिए तजवीद के साथ मुफ़्त ऑनलाइन क़ुरआन कक्षाएँ | ओपन मकतब',
+    title: 'बच्चों के लिए तजवीद के साथ मुफ़्त ऑनलाइन क़ुरआन कक्षाएँ',
     description: '4 से 16 साल के बच्चों के लिए मुफ़्त लाइव क़ुरआन कक्षाएँ। नूरानी क़ायदे से शुरू करें या क़ुरआन पढ़ने, तजवीद और छोटी सूरतें याद करने का अभ्यास करें।',
     heading: 'बच्चों के लिए मुफ़्त ऑनलाइन क़ुरआन कक्षाएँ',
     intro: '4 से 16 साल के बच्चे लाइव ऑनलाइन कक्षा में शिक्षक के साथ पढ़ते और अभ्यास करते हैं। अरबी अक्षरों से शुरुआत करें या क़ुरआन पढ़ने और तजवीद में आगे बढ़ें।',

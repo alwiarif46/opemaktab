@@ -13,7 +13,7 @@ export function shareTags(canonical, title, description, escape) {
     .concat('<meta name="twitter:card" content="summary_large_image">').join('\n  ');
 }
 
-export function structuredData(path, canonical, title) {
+export function structuredData(path, canonical, trail) {
   const organization = {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
@@ -27,10 +27,7 @@ export function structuredData(path, canonical, title) {
   const metadata = path === '/' ? organization : {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Open Maktab', item: canonical.slice(0, -path.length) + '/' },
-      { '@type': 'ListItem', position: 2, name: title, item: canonical }
-    ]
+    itemListElement: trail.map(([name, item], index) => ({ '@type': 'ListItem', position: index + 1, name, item }))
   };
   return JSON.stringify(metadata).replace(/</g, '\\u003c');
 }

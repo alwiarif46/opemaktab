@@ -1,6 +1,6 @@
 export const qaidaLesson2 = {
   en: {
-    title: 'Noorani Qaida Lesson 2: Arabic Letter Shapes and Dots | Open Maktab',
+    title: 'Noorani Qaida Lesson 2: Arabic Letter Shapes and Dots',
     description: 'Compare jeem, haa, khaa and daal in an original Noorani Qaida reading activity with a printable chart and short practice questions.',
     heading: 'Noorani Qaida Lesson 2: compare shapes and dots',
     intro: 'Compare four more letters. Check the curve and outline, then look for a dot above or below the shape.',
@@ -22,7 +22,7 @@ export const qaidaLesson2 = {
     reference: 'حوالہ: بریٹانیکا میں عربی حروفِ تہجی'
   },
   hi: {
-    title: 'नूरानी क़ायदा पाठ 2: अरबी अक्षरों की बनावट और बिंदु | ओपन मकतब',
+    title: 'नूरानी क़ायदा पाठ 2: अरबी अक्षरों की बनावट और बिंदु',
     description: 'जीम, हा, ख़ा और दाल की तुलना करें। प्रिंट करने योग्य चार्ट और छोटे पढ़ने के सवाल शामिल हैं।',
     heading: 'नूरानी क़ायदा पाठ 2: बनावट और बिंदुओं की तुलना',
     intro: 'चार और अक्षरों की तुलना करें। पहले उनके आकार को देखें, फिर ढूँढें कि बिंदु ऊपर है या नीचे।',
