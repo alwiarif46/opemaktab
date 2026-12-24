@@ -50,7 +50,7 @@ import { germanLanding, germanPath } from '../content/german-landing.mjs';
 import { breadcrumbNames, breadcrumbTrail } from './breadcrumbs.mjs';
 import { fontTags } from './fonts.mjs';
 import { paragraphGuide } from './editorial.mjs';
-import { shareTags, structuredData, writeSearchFiles } from './search.mjs';
+import { llmsText, shareTags, structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
 import { placementPage } from '../content/placement.mjs';
 import { waitingListPage } from '../content/waiting-list.mjs';
@@ -159,7 +159,7 @@ function page(language, path, copy, body, names) {
   ${(path.startsWith('/classes/') || path.startsWith('/donate/') || path.startsWith('/learn/') || path.startsWith('/quizzes/') || ['/timetable/', '/teachers/', '/teach/', '/about/', '/refunds/', '/learn/', '/blog/'].includes(path)) ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
   ${path.startsWith('/quizzes/') ? '<link rel="stylesheet" href="/assets/quiz.css">' : ''}
   ${path === '/syllabus/' ? '<link rel="stylesheet" href="/assets/syllabus.css">' : ''}
-  <script type="application/ld+json">${structuredData(path, origin + pathFor(language, path), breadcrumbTrail(path, names, (route) => origin + pathFor(language, route)))}</script>
+  ${copy.notFound ? '' : `<script type="application/ld+json">${structuredData(path, origin + pathFor(language, path), breadcrumbTrail(path, names, (route) => origin + pathFor(language, route)), copy.title, language)}</script>`}
 </head>
 <body>
   ${link('#main', home.skip, 'skip')}
@@ -184,6 +184,7 @@ function page(language, path, copy, body, names) {
 await rm(output, { recursive: true, force: true });
 await cp(publicFiles, output, { recursive: true });
 const indexedUrls = [];
+const englishPages = [];
 for (const [language, copy] of Object.entries(pages)) {
   const localizedPages = [
     ['/', copy, homepage(language, copy)],
@@ -244,6 +245,7 @@ for (const [language, copy] of Object.entries(pages)) {
   }, language);
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));
+    if (!metadata.noindex && language === 'en') englishPages.push({ url: origin + path, title: metadata.title, description: metadata.description });
     const directory = new URL('.' + pathFor(language, path), output);
     await mkdir(directory, { recursive: true });
     await writeFile(new URL('index.html', directory), page(language, path, metadata, body, names));
@@ -256,5 +258,5 @@ indexedUrls.push(origin + germanPath);
 await writeFile(new URL('404.html', output), page('en', '/', {
   title: 'Page not found | Open Maktab', description: 'This page does not exist.', noindex: true, notFound: true, noGuide: true
 }, notFoundPage(pathFor, escape), new Map()));
-await writeSearchFiles(output, indexedUrls);
+await writeSearchFiles(output, indexedUrls, llmsText(pages.en, englishPages));
 console.log('Built the English, Urdu and Hindi pages in dist/.');

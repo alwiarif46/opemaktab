@@ -13,29 +13,49 @@ export function shareTags(canonical, title, description, escape) {
     .concat('<meta name="twitter:card" content="summary_large_image">').join('\n  ');
 }
 
-export function structuredData(path, canonical, trail) {
-  const organization = {
-    '@context': 'https://schema.org',
-    '@type': 'EducationalOrganization',
-    '@id': origin + '/#organization',
-    name: 'Open Maktab',
-    url: origin + '/',
-    email: 'info@openmaktab.com',
-    image: origin + shareImage,
-    description: 'Free live online Quran and Islamic studies classes for children ages 4 to 16.'
-  };
-  const metadata = path === '/' ? organization : {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: trail.map(([name, item], index) => ({ '@type': 'ListItem', position: index + 1, name, item }))
-  };
-  return JSON.stringify(metadata).replace(/</g, '\\u003c');
+const organizationId = origin + '/#organization';
+const publisher = { '@type': 'EducationalOrganization', '@id': organizationId, name: 'Open Maktab', url: origin + '/' };
+
+// The home pages describe the organisation in full. Every other page points to it by the same @id.
+const organization = {
+  ...publisher,
+  alternateName: ['اوپن مکتب', 'ओपन मकतब'],
+  email: 'info@openmaktab.com',
+  image: origin + shareImage,
+  description: 'Free live online Quran and Islamic studies classes for children ages 4 to 16. Classes are scheduled to start on 15 January 2027.'
+};
+
+// Google reads the site name from WebSite data on the root home page only.
+const website = {
+  '@type': 'WebSite',
+  name: 'Open Maktab',
+  alternateName: ['openmaktab.com'],
+  url: origin + '/',
+  publisher: { '@id': organizationId }
+};
+
+export function structuredData(path, canonical, trail, title, language) {
+  const graph = path !== '/' ? [
+    { '@type': 'WebPage', '@id': canonical, url: canonical, name: title, inLanguage: language, publisher },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: trail.map(([name, item], index) => ({ '@type': 'ListItem', position: index + 1, name, item }))
+    }
+  ] : canonical === origin + '/' ? [organization, website] : [organization];
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 
-export async function writeSearchFiles(output, urls) {
+// A plain list of the English pages, made from the titles and descriptions already on them.
+export function llmsText(home, pages) {
+  const lines = pages.map(({ url, title, description }) => `- [${title}](${url}): ${description}`);
+  return `# Open Maktab\n\n> ${home.description}\n\n${home.launch}\n\n## Pages\n\n${lines.join('\n')}\n`;
+}
+
+export async function writeSearchFiles(output, urls, llms) {
   const entries = urls.map((url) => `  <url><loc>${url}</loc></url>`).join('\n');
   await Promise.all([
     writeFile(new URL('sitemap.xml', output), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`),
-    writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`)
+    writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`),
+    writeFile(new URL('llms.txt', output), llms)
   ]);
 }
