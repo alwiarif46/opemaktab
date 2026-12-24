@@ -48,6 +48,7 @@ import { maktabPage } from '../content/maktab.mjs';
 import { faqPage } from '../content/faq.mjs';
 import { germanLanding, germanPath } from '../content/german-landing.mjs';
 import { breadcrumbNames, breadcrumbTrail } from './breadcrumbs.mjs';
+import { fontTags } from './fonts.mjs';
 import { paragraphGuide } from './editorial.mjs';
 import { shareTags, structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
@@ -129,6 +130,16 @@ function homepage(language, copy) {
     </div>`;
 }
 
+// The error page is served at any unknown address, so it has no canonical address or translations.
+function addressTags(language, path) {
+  return [
+    `<link rel="canonical" href="${origin + pathFor(language, path)}">`,
+    ...Object.keys(languages).map((locale) => `<link rel="alternate" hreflang="${locale}" href="${origin + pathFor(locale, path)}">`),
+    ...(path === '/' ? [`<link rel="alternate" hreflang="de" href="${origin + germanPath}">`] : []),
+    `<link rel="alternate" hreflang="x-default" href="${origin + path}">`
+  ].join('\n  ');
+}
+
 function page(language, path, copy, body, names) {
   const home = pages[language];
   const { direction } = languages[language];
@@ -140,11 +151,9 @@ function page(language, path, copy, body, names) {
   <title>${escape(copy.title)}</title>
   <meta name="description" content="${escape(copy.description)}">
   ${copy.noindex ? '<meta name="robots" content="noindex">' : ''}
-  <link rel="canonical" href="${origin + pathFor(language, path)}">
-  ${Object.keys(languages).map((locale) => `<link rel="alternate" hreflang="${locale}" href="${origin + pathFor(locale, path)}">`).join('\n  ')}
-  ${path === '/' && !copy.noindex ? `<link rel="alternate" hreflang="de" href="${origin + germanPath}">` : ''}
-  <link rel="alternate" hreflang="x-default" href="${origin + path}">
+  ${copy.notFound ? '' : addressTags(language, path)}
   ${copy.noindex ? '' : shareTags(origin + pathFor(language, path), copy.title, copy.description, escape)}
+  ${fontTags}
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">
   ${(path.startsWith('/classes/') || path.startsWith('/donate/') || path.startsWith('/learn/') || path.startsWith('/quizzes/') || ['/timetable/', '/teachers/', '/teach/', '/about/', '/refunds/', '/learn/', '/blog/'].includes(path)) ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
@@ -245,7 +254,7 @@ await mkdir(germanDirectory, { recursive: true });
 await writeFile(new URL('index.html', germanDirectory), germanLanding(origin, paragraphGuide, structuredData, shareTags, escape));
 indexedUrls.push(origin + germanPath);
 await writeFile(new URL('404.html', output), page('en', '/', {
-  title: 'Page not found | Open Maktab', description: 'This page does not exist.', noindex: true, noGuide: true
+  title: 'Page not found | Open Maktab', description: 'This page does not exist.', noindex: true, notFound: true, noGuide: true
 }, notFoundPage(pathFor, escape), new Map()));
 await writeSearchFiles(output, indexedUrls);
 console.log('Built the English, Urdu and Hindi pages in dist/.');

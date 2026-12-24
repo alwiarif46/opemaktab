@@ -1,3 +1,4 @@
+import { fontTags } from '../scripts/fonts.mjs';
 import { registration, registrationPage } from './join.mjs';
 import { siteFooter } from './site-footer.mjs';
 
@@ -21,6 +22,7 @@ export function germanLanding(origin, guide, structuredData, shareTags, escape) 
   <link rel="alternate" hreflang="de" href="${origin + germanPath}">
   <link rel="alternate" hreflang="x-default" href="${origin}/">
   ${shareTags(origin + germanPath, germanTitle, germanDescription, escape)}
+  ${fontTags}
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">
   <link rel="stylesheet" href="/assets/classes.css">
