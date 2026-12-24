@@ -48,7 +48,7 @@ import { maktabPage } from '../content/maktab.mjs';
 import { faqPage } from '../content/faq.mjs';
 import { germanLanding, germanPath } from '../content/german-landing.mjs';
 import { paragraphGuide } from './editorial.mjs';
-import { structuredData, writeSearchFiles } from './search.mjs';
+import { shareTags, structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
 import { placementPage } from '../content/placement.mjs';
 import { waitingListPage } from '../content/waiting-list.mjs';
@@ -141,7 +141,9 @@ function page(language, path, copy, body) {
   ${copy.noindex ? '<meta name="robots" content="noindex">' : ''}
   <link rel="canonical" href="${origin + pathFor(language, path)}">
   ${Object.keys(languages).map((locale) => `<link rel="alternate" hreflang="${locale}" href="${origin + pathFor(locale, path)}">`).join('\n  ')}
+  ${path === '/' && !copy.noindex ? `<link rel="alternate" hreflang="de" href="${origin + germanPath}">` : ''}
   <link rel="alternate" hreflang="x-default" href="${origin + path}">
+  ${copy.noindex ? '' : shareTags(origin + pathFor(language, path), copy.title, copy.description, escape)}
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">
   ${(path.startsWith('/classes/') || path.startsWith('/donate/') || path.startsWith('/learn/') || path.startsWith('/quizzes/') || ['/timetable/', '/teachers/', '/teach/', '/about/', '/refunds/', '/learn/', '/blog/'].includes(path)) ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
@@ -231,7 +233,7 @@ for (const [language, copy] of Object.entries(pages)) {
 }
 const germanDirectory = new URL('.' + germanPath, output);
 await mkdir(germanDirectory, { recursive: true });
-await writeFile(new URL('index.html', germanDirectory), germanLanding(origin, paragraphGuide, structuredData, escape));
+await writeFile(new URL('index.html', germanDirectory), germanLanding(origin, paragraphGuide, structuredData, shareTags, escape));
 indexedUrls.push(origin + germanPath);
 await writeFile(new URL('404.html', output), page('en', '/', {
   title: 'Page not found | Open Maktab', description: 'This page does not exist.', noindex: true, noGuide: true

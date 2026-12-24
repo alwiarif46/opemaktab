@@ -1,15 +1,28 @@
 import { writeFile } from 'node:fs/promises';
 
 const origin = 'https://openmaktab.com';
+const shareImage = '/assets/share.jpg';
+
+// Link previews for WhatsApp, Facebook, X and other apps.
+export function shareTags(canonical, title, description, escape) {
+  return [
+    ['og:type', 'website'], ['og:site_name', 'Open Maktab'], ['og:url', canonical],
+    ['og:title', title], ['og:description', description], ['og:image', origin + shareImage],
+    ['og:image:width', '1200'], ['og:image:height', '630']
+  ].map(([property, content]) => `<meta property="${property}" content="${escape(content)}">`)
+    .concat('<meta name="twitter:card" content="summary_large_image">').join('\n  ');
+}
 
 export function structuredData(path, canonical, title) {
   const organization = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': 'EducationalOrganization',
     '@id': origin + '/#organization',
     name: 'Open Maktab',
     url: origin + '/',
-    email: 'info@openmaktab.com'
+    email: 'info@openmaktab.com',
+    image: origin + shareImage,
+    description: 'Free live online Quran and Islamic studies classes for children ages 4 to 16.'
   };
   const metadata = path === '/' ? organization : {
     '@context': 'https://schema.org',

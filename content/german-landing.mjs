@@ -4,16 +4,23 @@ import { siteFooter } from './site-footer.mjs';
 export const germanPath = '/de/';
 export const germanTitle = 'Kostenloser Online-Koranunterricht für Kinder | Open Maktab';
 
-export function germanLanding(origin, guide, structuredData, escape) {
+const germanDescription = 'Kostenloser Online-Koranunterricht für Kinder von 4 bis 16 Jahren. Live in kleinen Gruppen. Fragen Sie einen Platz an oder melden Sie Deutsch als Wunschsprache.';
+
+export function germanLanding(origin, guide, structuredData, shareTags, escape) {
   return `<!doctype html>
 <html lang="de" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${germanTitle}</title>
-  <meta name="description" content="Kostenloser Online-Koranunterricht für Kinder von 4 bis 16 Jahren. Live in kleinen Gruppen. Fragen Sie einen Platz an oder melden Sie Deutsch als Wunschsprache.">
+  <meta name="description" content="${germanDescription}">
   <link rel="canonical" href="${origin + germanPath}">
+  <link rel="alternate" hreflang="en" href="${origin}/">
+  <link rel="alternate" hreflang="ur" href="${origin}/ur/">
+  <link rel="alternate" hreflang="hi" href="${origin}/hi/">
   <link rel="alternate" hreflang="de" href="${origin + germanPath}">
+  <link rel="alternate" hreflang="x-default" href="${origin}/">
+  ${shareTags(origin + germanPath, germanTitle, germanDescription, escape)}
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">
   <link rel="stylesheet" href="/assets/classes.css">
