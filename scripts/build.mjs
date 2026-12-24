@@ -99,7 +99,7 @@ function homepage(language, copy) {
           ${link(pathFor(language, '/join/'), copy.join, 'text-link')}
         </div>
       </div>
-      <figure><img src="/assets/reading-stand.webp" width="1448" height="1086" alt="" fetchpriority="high"></figure>
+      <figure><img src="/assets/reading-stand.webp" srcset="/assets/reading-stand-640.webp 640w, /assets/reading-stand-960.webp 960w, /assets/reading-stand.webp 1448w" sizes="(max-width: 760px) calc(100vw - 48px), 46vw" width="1448" height="1086" alt="" fetchpriority="high"></figure>
     </section>
     <section class="resources wrap" id="lessons">
       <h2>${escape(copy.resources)}</h2>
