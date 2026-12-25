@@ -35,6 +35,7 @@ import { qaidaLesson2 } from '../content/qaida-lesson-2.mjs';
 import { qaidaLesson3 } from '../content/qaida-lesson-3.mjs';
 import { qaidaLesson4 } from '../content/qaida-lesson-4.mjs';
 import { qaidaLesson5 } from '../content/qaida-lesson-5.mjs';
+import { qaidaLesson6 } from '../content/qaida-lesson-6.mjs';
 import { classesPage, classIndex } from '../content/classes.mjs';
 import { coursePage } from '../content/course-page.mjs';
 import { quranClasses } from '../content/quran-classes.mjs';
@@ -234,12 +235,13 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/learn/duas/eating/', ...eatingDuasPage(language, pathFor, escape)],
     ['/learn/duas/sleeping/', ...sleepingDuasPage(language, pathFor, escape)],
     ['/learn/ramadan/', ...ramadanPage(language, pathFor, escape)],
-    ['/learn/noorani-qaida/', ...learnQaidaPage(language, pathFor, escape, [qaidaLesson1[language], qaidaLesson2[language], qaidaLesson3[language], qaidaLesson4[language], qaidaLesson5[language]])],
+    ['/learn/noorani-qaida/', ...learnQaidaPage(language, pathFor, escape, [qaidaLesson1[language], qaidaLesson2[language], qaidaLesson3[language], qaidaLesson4[language], qaidaLesson5[language], qaidaLesson6[language]])],
     [lessonPath(1), ...qaidaLessonPage(1, language, qaidaLesson1, pathFor, escape, true)],
     [lessonPath(2), ...qaidaLessonPage(2, language, qaidaLesson2, pathFor, escape, true)],
     [lessonPath(3), ...qaidaLessonPage(3, language, qaidaLesson3, pathFor, escape, true)],
     [lessonPath(4), ...qaidaLessonPage(4, language, qaidaLesson4, pathFor, escape, true)],
-    [lessonPath(5), ...qaidaLessonPage(5, language, qaidaLesson5, pathFor, escape)]
+    [lessonPath(5), ...qaidaLessonPage(5, language, qaidaLesson5, pathFor, escape, true)],
+    [lessonPath(6), ...qaidaLessonPage(6, language, qaidaLesson6, pathFor, escape)]
   ];
   const names = breadcrumbNames(localizedPages, {
     ...footerLabels(language),
