@@ -1,6 +1,6 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { pages } from '../content/home.mjs';
-import { siteFooter } from '../content/site-footer.mjs';
+import { footerLabels, siteFooter } from '../content/site-footer.mjs';
 import { donate, donatePage } from '../content/donate.mjs';
 import { givingInformationPage } from '../content/giving-information.mjs';
 import { refunds } from '../content/refunds.mjs';
@@ -47,8 +47,10 @@ import { aboutPage } from '../content/about.mjs';
 import { maktabPage } from '../content/maktab.mjs';
 import { faqPage } from '../content/faq.mjs';
 import { germanLanding, germanPath } from '../content/german-landing.mjs';
+import { breadcrumbNames, breadcrumbTrail } from './breadcrumbs.mjs';
+import { fontTags } from './fonts.mjs';
 import { paragraphGuide } from './editorial.mjs';
-import { structuredData, writeSearchFiles } from './search.mjs';
+import { llmsText, shareTags, structuredData, writeSearchFiles } from './search.mjs';
 import { registration, registrationPage } from '../content/join.mjs';
 import { placementPage } from '../content/placement.mjs';
 import { waitingListPage } from '../content/waiting-list.mjs';
@@ -98,7 +100,7 @@ function homepage(language, copy) {
           ${link(pathFor(language, '/join/'), copy.join, 'text-link')}
         </div>
       </div>
-      <figure><img src="/assets/reading-stand.webp" width="1448" height="1086" alt="" fetchpriority="high"></figure>
+      <figure><img src="/assets/reading-stand.webp" srcset="/assets/reading-stand-640.webp 640w, /assets/reading-stand-960.webp 960w, /assets/reading-stand.webp 1448w" sizes="(max-width: 760px) calc(100vw - 48px), 46vw" width="1448" height="1086" alt="" fetchpriority="high"></figure>
     </section>
     <section class="resources wrap" id="lessons">
       <h2>${escape(copy.resources)}</h2>
@@ -128,7 +130,17 @@ function homepage(language, copy) {
     </div>`;
 }
 
-function page(language, path, copy, body) {
+// The error page is served at any unknown address, so it has no canonical address or translations.
+function addressTags(language, path) {
+  return [
+    `<link rel="canonical" href="${origin + pathFor(language, path)}">`,
+    ...Object.keys(languages).map((locale) => `<link rel="alternate" hreflang="${locale}" href="${origin + pathFor(locale, path)}">`),
+    ...(path === '/' ? [`<link rel="alternate" hreflang="de" href="${origin + germanPath}">`] : []),
+    `<link rel="alternate" hreflang="x-default" href="${origin + path}">`
+  ].join('\n  ');
+}
+
+function page(language, path, copy, body, names) {
   const home = pages[language];
   const { direction } = languages[language];
   return `<!doctype html>
@@ -139,15 +151,15 @@ function page(language, path, copy, body) {
   <title>${escape(copy.title)}</title>
   <meta name="description" content="${escape(copy.description)}">
   ${copy.noindex ? '<meta name="robots" content="noindex">' : ''}
-  <link rel="canonical" href="${origin + pathFor(language, path)}">
-  ${Object.keys(languages).map((locale) => `<link rel="alternate" hreflang="${locale}" href="${origin + pathFor(locale, path)}">`).join('\n  ')}
-  <link rel="alternate" hreflang="x-default" href="${origin + path}">
+  ${copy.notFound ? '' : addressTags(language, path)}
+  ${copy.noindex ? '' : shareTags(origin + pathFor(language, path), copy.title, copy.description, escape)}
+  ${fontTags}
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">
   ${(path.startsWith('/classes/') || path.startsWith('/donate/') || path.startsWith('/learn/') || path.startsWith('/quizzes/') || ['/timetable/', '/teachers/', '/teach/', '/about/', '/refunds/', '/learn/', '/blog/'].includes(path)) ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
   ${path.startsWith('/quizzes/') ? '<link rel="stylesheet" href="/assets/quiz.css">' : ''}
   ${path === '/syllabus/' ? '<link rel="stylesheet" href="/assets/syllabus.css">' : ''}
-  <script type="application/ld+json">${structuredData(path, origin + pathFor(language, path), copy.title)}</script>
+  ${copy.notFound ? '' : `<script type="application/ld+json">${structuredData(path, origin + pathFor(language, path), breadcrumbTrail(path, names, (route) => origin + pathFor(language, route)), copy.title, language)}</script>`}
 </head>
 <body>
   ${link('#main', home.skip, 'skip')}
@@ -172,6 +184,7 @@ function page(language, path, copy, body) {
 await rm(output, { recursive: true, force: true });
 await cp(publicFiles, output, { recursive: true });
 const indexedUrls = [];
+const englishPages = [];
 for (const [language, copy] of Object.entries(pages)) {
   const localizedPages = [
     ['/', copy, homepage(language, copy)],
@@ -222,19 +235,28 @@ for (const [language, copy] of Object.entries(pages)) {
     [lessonPath(2), ...qaidaLessonPage(2, language, qaidaLesson2, pathFor, escape, true)],
     [lessonPath(3), ...qaidaLessonPage(3, language, qaidaLesson3, pathFor, escape)]
   ];
+  const names = breadcrumbNames(localizedPages, {
+    ...footerLabels(language),
+    '/donate/': donate[language].nav,
+    '/learn/noorani-qaida/': copy.cards[0].title,
+    '/learn/wudu-steps/': copy.cards[1].title,
+    '/learn/duas/': copy.cards[2].title,
+    ...Object.fromEntries(classIndex[language].tracks.map(([slug, title]) => [`/classes/${slug}/`, title]))
+  }, language);
   for (const [path, metadata, body] of localizedPages) {
     if (!metadata.noindex) indexedUrls.push(origin + pathFor(language, path));
+    if (!metadata.noindex && language === 'en') englishPages.push({ url: origin + path, title: metadata.title, description: metadata.description });
     const directory = new URL('.' + pathFor(language, path), output);
     await mkdir(directory, { recursive: true });
-    await writeFile(new URL('index.html', directory), page(language, path, metadata, body));
+    await writeFile(new URL('index.html', directory), page(language, path, metadata, body, names));
   }
 }
 const germanDirectory = new URL('.' + germanPath, output);
 await mkdir(germanDirectory, { recursive: true });
-await writeFile(new URL('index.html', germanDirectory), germanLanding(origin, paragraphGuide, structuredData, escape));
+await writeFile(new URL('index.html', germanDirectory), germanLanding(origin, paragraphGuide, structuredData, shareTags, escape));
 indexedUrls.push(origin + germanPath);
 await writeFile(new URL('404.html', output), page('en', '/', {
-  title: 'Page not found | Open Maktab', description: 'This page does not exist.', noindex: true, noGuide: true
-}, notFoundPage(pathFor, escape)));
-await writeSearchFiles(output, indexedUrls);
+  title: 'Page not found | Open Maktab', description: 'This page does not exist.', noindex: true, notFound: true, noGuide: true
+}, notFoundPage(pathFor, escape), new Map()));
+await writeSearchFiles(output, indexedUrls, llmsText(pages.en, englishPages));
 console.log('Built the English, Urdu and Hindi pages in dist/.');

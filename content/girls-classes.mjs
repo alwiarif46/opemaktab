@@ -1,6 +1,6 @@
 export const girlsClasses = {
   en: {
-    title: 'Online Quran Classes for Girls with Female Teachers | Open Maktab',
+    title: 'Online Quran Classes for Girls with Female Teachers',
     description: 'Free live online Quran and Islamic studies for girls ages 4–16. Every girls’ group has a female teacher.',
     heading: 'Online Quran classes for girls with female teachers',
     intro: 'Girls ages 4–16 learn Quran and Islamic studies in small, girls-only groups. Every group is led by a female teacher, and classes are free forever.',
@@ -11,7 +11,7 @@ export const girlsClasses = {
     links: [['/classes/quran/', 'Quran and tajweed classes'], ['/classes/islamic-studies/', 'Islamic Studies classes']]
   },
   ur: {
-    title: 'خواتین اساتذہ کے ساتھ لڑکیوں کی آن لائن قرآن کلاسیں | اوپن مکتب',
+    title: 'خواتین اساتذہ کے ساتھ لڑکیوں کی آن لائن قرآن کلاسیں',
     description: '۴ سے ۱۶ سال کی لڑکیوں کے لیے مفت آن لائن قرآن اور اسلامیات۔ لڑکیوں کا ہر گروپ ایک خاتون استاد پڑھاتی ہیں۔',
     heading: 'خواتین اساتذہ کے ساتھ لڑکیوں کی آن لائن قرآن کلاسیں',
     intro: '۴ سے ۱۶ سال کی لڑکیاں صرف لڑکیوں کے چھوٹے گروپوں میں قرآن اور اسلامیات سیکھتی ہیں۔ ہر گروپ ایک خاتون استاد پڑھاتی ہیں اور کلاسیں ہمیشہ مفت ہیں۔',
@@ -22,7 +22,7 @@ export const girlsClasses = {
     links: [['/classes/quran/', 'قرآن اور تجوید کی کلاسیں'], ['/classes/islamic-studies/', 'اسلامیات کی کلاسیں']]
   },
   hi: {
-    title: 'महिला शिक्षकों के साथ लड़कियों की ऑनलाइन क़ुरआन कक्षाएँ | ओपन मकतब',
+    title: 'महिला शिक्षकों के साथ लड़कियों की ऑनलाइन क़ुरआन कक्षाएँ',
     description: '4 से 16 साल की लड़कियों के लिए मुफ़्त लाइव क़ुरआन और इस्लामी तालीम। हर लड़कियों के समूह में महिला शिक्षक हैं।',
     heading: 'महिला शिक्षकों के साथ लड़कियों की ऑनलाइन क़ुरआन कक्षाएँ',
     intro: '4 से 16 साल की लड़कियाँ छोटे, केवल लड़कियों के समूहों में क़ुरआन और इस्लामी तालीम सीखती हैं। हर समूह महिला शिक्षक पढ़ाती हैं और कक्षाएँ हमेशा मुफ़्त हैं।',

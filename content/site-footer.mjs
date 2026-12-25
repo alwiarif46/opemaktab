@@ -54,6 +54,15 @@ const germanPaths = [
   ['mailto:info@openmaktab.com', '/donate/']
 ];
 
+// Short page names keyed by path. The Learn page uses its group heading.
+export function footerLabels(language) {
+  const { groups, policies } = navigation[language];
+  return {
+    ...Object.fromEntries(paths.flatMap((group, index) => group.map((path, position) => [path, groups[index][1][position]]))),
+    '/learn/': groups[0][0], '/privacy/': policies[0], '/terms/': policies[1]
+  };
+}
+
 export function siteFooter(language, { path, pathFor, escape, nonprofit }) {
   const copy = navigation[language];
   const german = language === 'de';

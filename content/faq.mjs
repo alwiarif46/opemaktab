@@ -5,7 +5,7 @@ const topics = ['cost', 'classes', 'teachers', 'safety', 'technical'];
 
 export const faq = {
   en: {
-    title: 'Free Online Maktab: Parents’ Questions Answered | Open Maktab',
+    title: 'Free Online Maktab: Parents’ Questions Answered',
     description: 'Answers to 25 questions about free Open Maktab classes, including cost, teachers, safety, waiting lists, placement and joining on Zoom.',
     heading: 'Free online maktab FAQ',
     intro: 'Find answers about joining Open Maktab, what children learn, how teachers are checked and what families need to join a live class.',

@@ -2,7 +2,7 @@ import chapters from './short-surah-arabic.json' with { type: 'json' };
 
 const copy = {
   en: {
-    title: 'The Last 10 Short Surahs for Kids: Arabic and Practice | Open Maktab',
+    title: 'The Last 10 Short Surahs for Kids: Arabic and Practice',
     description: 'Read the last ten surahs of the Quran in Arabic, open recordings on Quran.com, and use a printable memorisation and revision tracker.',
     heading: 'Short surahs for kids', intro: 'Read the last ten surahs of the Quran, from Al-Fil to An-Nas. Choose a chapter for reading, listening and review.',
     jump: 'Choose a surah', prayer: 'Learn how to pray', read: 'Show the Arabic verses', listen: 'Listen on Quran.com', note: 'Learning focus',
@@ -42,7 +42,7 @@ const copy = {
     ]
   },
   hi: {
-    title: 'बच्चों के लिए आख़िरी दस छोटी सूरतें: अरबी और अभ्यास | ओपन मकतब',
+    title: 'बच्चों के लिए आख़िरी दस छोटी सूरतें: अरबी और अभ्यास',
     description: 'क़ुरआन की आख़िरी दस सूरतें अरबी में पढ़ें, Quran.com पर तिलावत सुनें और याद करने का चार्ट प्रिंट करें।',
     heading: 'बच्चों के लिए छोटी सूरतें', intro: 'अल-फ़ील से अन-नास तक क़ुरआन की आख़िरी दस सूरतें पढ़ें। पढ़ने, सुनने और दोहराने के लिए एक सूरत चुनें।',
     jump: 'सूरत चुनें', prayer: 'नमाज़ पढ़ना सीखें', read: 'अरबी आयतें देखें', listen: 'Quran.com पर तिलावत सुनें', note: 'सीखने की बात',

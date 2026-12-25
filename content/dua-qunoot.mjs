@@ -15,7 +15,7 @@ const references = [
 
 const copy = {
   en: {
-    title: 'Dua Qunoot for Hanafi Witr: Arabic and Meaning | Open Maktab',
+    title: 'Dua Qunoot in English, Arabic and Transliteration',
     description: 'Read the Hanafi dua qunoot in Arabic with transliteration, learning meaning and a printable card. Learn where it belongs in witr.',
     heading: 'Dua qunoot in Hanafi witr',
     intro: 'In the Hanafi school, say qunoot in the third rakah of witr, after the standing recitation and additional takbir and before bowing.',
