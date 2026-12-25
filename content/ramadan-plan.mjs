@@ -47,7 +47,8 @@ const copy = {
 export function ramadanPage(language, pathFor, escape) {
   const labels = copy[language];
   const number = new Intl.NumberFormat(language);
-  const rows = activities[language].map(([deed, activity], i) => [
+  // Each entry is one string: the good deed, a line break, then the activity.
+  const rows = activities[language].map(([entry]) => entry.split('\n')).map(([deed, activity], i) => [
     number.format(i+1), escape(deed),
     `<a href="${pathFor(language, '/learn/duas/')}#dua-${focus[i]+1}">${escape(dailyDuaMeanings[language][focus[i]][0])}</a>`, escape(activity)
   ]);
