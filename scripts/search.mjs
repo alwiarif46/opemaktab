@@ -22,6 +22,7 @@ const organization = {
   alternateName: ['اوپن مکتب', 'ओपन मकतब'],
   email: 'info@openmaktab.com',
   image: origin + shareImage,
+  sameAs: ['https://www.facebook.com/openmaktab.official'],
   description: 'Free live online Quran and Islamic studies classes for children ages 4 to 16. Classes are scheduled to start on 15 January 2027.'
 };
 
@@ -34,9 +35,22 @@ const website = {
   publisher: { '@id': organizationId }
 };
 
-export function structuredData(path, canonical, trail, title, language) {
+// Lessons, quizzes and classes are named as such, so search and AI tools can tell them from other pages.
+function learningData(path, canonical, title, description, language) {
+  const [section, item] = path.split('/').filter(Boolean);
+  const type = item && { learn: 'LearningResource', quizzes: 'Quiz', classes: 'Course' }[section];
+  if (!type) return [];
+  return [{
+    '@type': type, '@id': canonical + '#learning', url: canonical, name: title, description, inLanguage: language,
+    isAccessibleForFree: true,
+    ...(type === 'Course' ? { provider: publisher } : { publisher, learningResourceType: type === 'Quiz' ? 'Quiz' : 'Lesson' })
+  }];
+}
+
+export function structuredData(path, canonical, trail, title, language, description) {
   const graph = path !== '/' ? [
-    { '@type': 'WebPage', '@id': canonical, url: canonical, name: title, inLanguage: language, publisher },
+    { '@type': 'WebPage', '@id': canonical, url: canonical, name: title, description, inLanguage: language, publisher },
+    ...learningData(path, canonical, title, description, language),
     {
       '@type': 'BreadcrumbList',
       itemListElement: trail.map(([name, item], index) => ({ '@type': 'ListItem', position: index + 1, name, item }))

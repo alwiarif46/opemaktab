@@ -24,3 +24,7 @@ Saved applications are visible to anyone with access to the D1 database. The sit
 The Node server (`npm run preview`) can store applications in SQLite. Set `REGISTRATION_DB` and `REGISTRATION_ORIGIN`, or `TEACHER_APPLICATION_DB` and `TEACHER_APPLICATION_ORIGIN`. The origin must exactly match the address in the browser. Keep database files outside `dist/` and never commit them.
 
 Run the tests with `npm test`.
+
+## Search files
+
+`scripts/search.mjs` writes the link previews, page data, sitemap, robots.txt and llms.txt. `public/0c0a638c3315012fd06bbdd9a72330e5.txt` proves to Bing's IndexNow service that a list of changed pages comes from this site. The key in it is public by design. `public/_headers` tells browsers how long to keep pictures and PDFs, so give a replaced picture a new file name.

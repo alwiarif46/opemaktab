@@ -3,8 +3,8 @@ import { kalimaMeanings } from './six-kalima-meanings.mjs';
 
 const copy = {
   en: {
-    title: 'Six Kalimas in Arabic with Meanings | Open Maktab',
-    description: 'Read the six kalimas in Arabic with transliteration, learning meanings, a two-week plan and printable practice cards.',
+    title: '6 Kalimas in Arabic, Transliteration and English Meaning',
+    description: 'Read all 6 kalimas in Arabic with transliteration and simple English meanings, plus a two-week practice plan and printable practice cards.',
     heading: 'The six kalimas', intro: 'Read all six kalimas in Arabic. Use the transliteration and learning meanings to follow each statement and discuss it with a teacher.',
     meanings: 'Learning meaning', glossary: 'Key words and phrases', transliteration: 'Transliteration', jump: 'Jump to a kalima',
     poster: 'Print poster', cards: 'Print flashcards', class: 'Explore Islamic studies classes',
