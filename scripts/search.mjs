@@ -21,6 +21,7 @@ const organization = {
   ...publisher,
   alternateName: ['اوپن مکتب', 'ओपन मकतब'],
   email: 'info@openmaktab.com',
+  logo: origin + '/icon-512.png',
   image: origin + shareImage,
   sameAs: ['https://www.facebook.com/openmaktab.official'],
   description: 'Free live online Quran and Islamic studies classes for children ages 4 to 16. Classes are scheduled to start on 15 January 2027.'

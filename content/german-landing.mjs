@@ -22,6 +22,9 @@ export function germanLanding(origin, guide, structuredData, shareTags, escape) 
   <link rel="alternate" hreflang="de" href="${origin + germanPath}">
   <link rel="alternate" hreflang="x-default" href="${origin}/">
   ${shareTags(origin + germanPath, germanTitle, germanDescription, escape)}
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
   ${fontTags}
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">

@@ -153,6 +153,9 @@ function page(language, path, copy, body, names) {
   ${copy.noindex ? '<meta name="robots" content="noindex">' : ''}
   ${copy.notFound ? '' : addressTags(language, path)}
   ${copy.noindex ? '' : shareTags(origin + pathFor(language, path), copy.title, copy.description, escape)}
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
   ${fontTags}
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">
