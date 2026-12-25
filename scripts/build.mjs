@@ -153,13 +153,16 @@ function page(language, path, copy, body, names) {
   ${copy.noindex ? '<meta name="robots" content="noindex">' : ''}
   ${copy.notFound ? '' : addressTags(language, path)}
   ${copy.noindex ? '' : shareTags(origin + pathFor(language, path), copy.title, copy.description, escape)}
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
   ${fontTags}
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/editorial.css">
   ${(path.startsWith('/classes/') || path.startsWith('/donate/') || path.startsWith('/learn/') || path.startsWith('/quizzes/') || ['/timetable/', '/teachers/', '/teach/', '/about/', '/refunds/', '/learn/', '/blog/'].includes(path)) ? '<link rel="stylesheet" href="/assets/classes.css">' : ''}
   ${path.startsWith('/quizzes/') ? '<link rel="stylesheet" href="/assets/quiz.css">' : ''}
   ${path === '/syllabus/' ? '<link rel="stylesheet" href="/assets/syllabus.css">' : ''}
-  ${copy.notFound ? '' : `<script type="application/ld+json">${structuredData(path, origin + pathFor(language, path), breadcrumbTrail(path, names, (route) => origin + pathFor(language, route)), copy.title, language)}</script>`}
+  ${copy.notFound ? '' : `<script type="application/ld+json">${structuredData(path, origin + pathFor(language, path), breadcrumbTrail(path, names, (route) => origin + pathFor(language, route)), copy.title, language, copy.description)}</script>`}
 </head>
 <body>
   ${link('#main', home.skip, 'skip')}

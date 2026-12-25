@@ -1,0 +1,6 @@
+/assets/*.webp
+  Cache-Control: public, max-age=604800
+/assets/*.jpg
+  Cache-Control: public, max-age=604800
+/assets/*.pdf
+  Cache-Control: public, max-age=86400

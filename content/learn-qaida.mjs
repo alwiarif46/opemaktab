@@ -4,8 +4,8 @@ const letters = ['ب', 'ت', 'ث'];
 
 export const learnQaida = {
   en: {
-    title: 'Noorani Qaida for Kids: Arabic Letter Practice | Open Maktab',
-    description: 'Learn what the Noorani Qaida teaches and try an original letter-shape practice chart. Find a starting point for Arabic reading at home.',
+    title: 'Noorani Qaida for Kids: Free Lessons and Printable Chart',
+    description: 'Start Noorani Qaida at home with three free letter lessons, a printable practice chart and a guide for parents teaching beginners.',
     heading: 'Noorani Qaida reading guide',
     intro: 'Start with letter shapes, dots and short examples. This free guide helps families practise and prepare for a live Noorani Qaida class.',
     printable: 'Print the practice chart', join: 'Explore free Qaida classes',
