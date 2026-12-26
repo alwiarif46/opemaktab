@@ -9,6 +9,7 @@ import { sponsorship } from '../content/sponsorship.mjs';
 import { donationReports } from '../content/donation-reports.mjs';
 import { sadaqahJariyahPage } from '../content/sadaqah-jariyah.mjs';
 import { quizPage, quizPath } from '../content/quiz-page.mjs';
+import { seerahQuiz } from '../content/quiz-seerah.mjs';
 import { quranFactsQuiz } from '../content/quiz-quran-facts.mjs';
 import { ramadanQuiz } from '../content/quiz-ramadan.mjs';
 import { salahQuiz } from '../content/quiz-salah.mjs';
@@ -84,7 +85,7 @@ import { informationPage } from './information.mjs';
 const output = new URL('../dist/', import.meta.url);
 const publicFiles = new URL('../public/', import.meta.url);
 const origin = 'https://openmaktab.com';
-const quizzes = [prophetsQuiz, pillarsQuiz, wuduQuiz, salahQuiz, ramadanQuiz, quranFactsQuiz];
+const quizzes = [prophetsQuiz, pillarsQuiz, wuduQuiz, salahQuiz, ramadanQuiz, quranFactsQuiz, seerahQuiz];
 const languages = {
   en: { name: 'English', prefix: '', direction: 'ltr' },
   ur: { name: 'اردو', prefix: '/ur', direction: 'rtl' },
