@@ -32,9 +32,10 @@ export function quizPage(topic, language, pathFor, escape) {
     throw new Error(`Expected 15 questions, answers and sources for ${topic.slug} (${language})`);
   }
 
-  const answerText = (options, answer, explanation, source, index) => `<p><strong>${escape(copy.correct)}</strong> · ${escape(options[answer])}</p>
-    <p>${escape(explanation)}</p>
-    <a class="text-link" href="${escape(source)}">${escape(copy.source)} · <bdi>${escape(topic.sourceLabels?.(index, language) ?? source.split('/').at(-1))}</bdi></a>`;
+  const formatText = (value) => escape(value).replace(/\[\[([\u0600-\u06FF]+)\]\]/g, '<bdi lang="ar" dir="rtl">$1</bdi>');
+  const answerText = (options, answer, explanation, source, index) => `<p><strong>${escape(copy.correct)}</strong> · ${formatText(options[answer])}</p>
+    <p>${formatText(explanation)}</p>
+    <a class="text-link" href="${escape(source.startsWith('/') ? pathFor(language, source) : source)}">${escape(copy.source)} · <bdi>${escape(topic.sourceLabels?.(index, language) ?? source.split('/').at(-1))}</bdi></a>`;
 
   return [text, `<article class="wrap maktab-intro quiz-page">
     <header>
@@ -62,10 +63,10 @@ export function quizPage(topic, language, pathFor, escape) {
 
           return `<li class="class-card quiz-question">
             <fieldset data-answer="${answer}">
-              <legend><span aria-hidden="true">${new Intl.NumberFormat(language).format(index + 1)}.</span> ${escape(question)}</legend>
+              <legend><span aria-hidden="true">${new Intl.NumberFormat(language).format(index + 1)}.</span> ${formatText(question)}</legend>
               ${options.map((option, position) => `<label class="quiz-option">
                 <input type="radio" name="q${index + 1}" value="${position}" ${position === 0 ? 'required' : ''}>
-                <span>${escape(option)}</span>
+                <span>${formatText(option)}</span>
               </label>`).join('')}
             </fieldset>
             <details class="quiz-answer">
