@@ -1,0 +1,323 @@
+{
+  "en": [
+    [
+      "How many months are in the Islamic calendar?",
+      "Twelve",
+      "Ten",
+      "Fourteen",
+      "Quran 9:36 gives the number as twelve and says that four of them are sacred. A year contains the full sequence of twelve months."
+    ],
+    [
+      "What cycle does the Islamic calendar follow?",
+      "The school term",
+      "The seasons alone",
+      "The lunar cycle",
+      "The Islamic calendar uses lunar months. The changing phases of the Moon help explain why the same Islamic month moves through different seasons on a civil calendar."
+    ],
+    [
+      "Which is the first month of the Islamic year?",
+      "Ramadan",
+      "Muharram",
+      "Shawwal",
+      "The month sequence begins with Muharram. It follows Dhul Hijjah when one Hijri year ends and the next begins."
+    ],
+    [
+      "Which month comes directly after Muharram?",
+      "Safar",
+      "Rajab",
+      "Sha’ban",
+      "Safar is the second month. Find Muharram and Safar together at the beginning of the list to remember the sequence."
+    ],
+    [
+      "Which month comes directly before Ramadan?",
+      "Shawwal",
+      "Rajab",
+      "Sha’ban",
+      "Sha’ban is eighth and Ramadan ninth. Knowing the order helps when discussing preparation for Ramadan and checking announcements near the end of Sha’ban."
+    ],
+    [
+      "Which month begins after Ramadan ends?",
+      "Shawwal",
+      "Safar",
+      "Muharram",
+      "Shawwal is tenth. It begins when Ramadan concludes, and Eid al-Fitr is on the first day of Shawwal."
+    ],
+    [
+      "Which is the last month of the Islamic year?",
+      "Dhul Qadah",
+      "Dhul Hijjah",
+      "Rajab",
+      "Dhul Hijjah is twelfth. Dhul Qadah is the month before it. You return to Muharram for the start of the next year."
+    ],
+    [
+      "Which group contains all four sacred months mentioned in the hadith?",
+      "Ramadan, Safar, Rajab and Shawwal",
+      "Muharram, Ramadan, Shawwal and Safar",
+      "Dhul Qadah, Dhul Hijjah, Muharram and Rajab",
+      "Sahih al-Bukhari 3197 names three consecutive sacred months, Dhul Qadah, Dhul Hijjah and Muharram, and names Rajab separately."
+    ],
+    [
+      "Which sacred month stands apart from the other three consecutive ones?",
+      "Dhul Hijjah",
+      "Rajab",
+      "Dhul Qadah",
+      "Rajab is named separately in Sahih al-Bukhari 3197. It is between Jumada al-Akhirah and Sha’ban in the calendar."
+    ],
+    [
+      "What number is Ramadan in the month sequence?",
+      "Ninth",
+      "Seventh",
+      "Twelfth",
+      "Ramadan is the ninth month, in between Sha’ban and Shawwal. Locate all three in the list so the number has two neighbouring names to help you remember it."
+    ],
+    [
+      "Which month does Quran 2:185 name in connection with fasting?",
+      "Safar",
+      "Rajab",
+      "Ramadan",
+      "The verse names Ramadan and gives instructions about fasting. It also describes Ramadan as the month in which the Quran was sent down."
+    ],
+    [
+      "The hadith about fasting six days after Ramadan names which month?",
+      "Sha’ban",
+      "Shawwal",
+      "Muharram",
+      "Sahih Muslim 1164a mentions six days of Shawwal after Ramadan. Shawwal is the month immediately after Ramadan in the calendar."
+    ],
+    [
+      "Which month comes just before Dhul Hijjah?",
+      "Dhul Qadah",
+      "Rabi al-Awwal",
+      "Safar",
+      "Dhul Qadah is the eleventh month and Dhul Hijjah the twelfth. They are consecutive and both are named among the sacred months."
+    ],
+    [
+      "Quran 2:189 says the new moons serve as a way of marking what?",
+      "The direction of prayer",
+      "The start of the school day",
+      "Times for people and for Hajj",
+      "The verse explains that new moons mark times for people and for the pilgrimage. This connects what people see in the sky with a calendar they use."
+    ],
+    [
+      "How many days can a lunar month have in the calendar?",
+      "28 or 31",
+      "29 or 30",
+      "Always 31",
+      "A lunar month can have 29 or 30 days. This is why families check an announcement for the actual start of Ramadan or Eid in their community."
+    ]
+  ],
+  "ur": [
+    [
+      "اسلامی تقویم میں کتنے مہینے ہیں؟",
+      "بارہ",
+      "دس",
+      "چودہ",
+      "قرآن ۹:۳۶ میں بارہ مہینے بیان ہوئے ہیں اور ان میں سے چار حرمت والے ہیں۔ ایک سال میں بارہ مہینوں کی پوری ترتیب آتی ہے۔"
+    ],
+    [
+      "اسلامی تقویم کس گردش کے مطابق چلتی ہے؟",
+      "اسکول کی مدت",
+      "صرف موسم",
+      "چاند کی گردش",
+      "اسلامی تقویم میں قمری مہینے ہیں۔ چاند کی بدلتی صورتوں سے سمجھ آتی ہے کہ ایک ہی اسلامی مہینہ عیسوی تقویم کے مختلف موسموں میں آتا ہے۔"
+    ],
+    [
+      "اسلامی سال کا پہلا مہینہ کون سا ہے؟",
+      "رمضان",
+      "محرم",
+      "شوال",
+      "مہینوں کی ترتیب محرم سے شروع ہوتی ہے۔ ایک ہجری سال کے ذوالحجہ کے بعد اگلے ہجری سال کا محرم آتا ہے۔"
+    ],
+    [
+      "محرم کے فوراً بعد کون سا مہینہ آتا ہے؟",
+      "صفر",
+      "رجب",
+      "شعبان",
+      "صفر دوسرا مہینہ ہے۔ ترتیب کے آغاز میں محرم اور صفر کو ساتھ دیکھیں تاکہ اگلا نام یاد رہے۔"
+    ],
+    [
+      "رمضان سے فوراً پہلے کون سا مہینہ ہے؟",
+      "شوال",
+      "رجب",
+      "شعبان",
+      "شعبان آٹھواں اور رمضان نواں مہینہ ہے۔ ان کی ترتیب یاد ہو تو رمضان کی تیاری اور شعبان کے آخر میں خبر دیکھنے کی وجہ سمجھ آتی ہے۔"
+    ],
+    [
+      "رمضان کے ختم ہونے پر کون سا مہینہ شروع ہوتا ہے؟",
+      "شوال",
+      "صفر",
+      "محرم",
+      "شوال دسواں مہینہ ہے اور رمضان کے بعد شروع ہوتا ہے۔ عید الفطر شوال کے پہلے دن ہوتی ہے۔"
+    ],
+    [
+      "اسلامی سال کا آخری مہینہ کون سا ہے؟",
+      "ذوالقعدہ",
+      "ذوالحجہ",
+      "رجب",
+      "ذوالحجہ بارہواں مہینہ ہے اور اس سے پہلے ذوالقعدہ ہے۔ اس کے بعد نئے سال کا محرم آتا ہے۔"
+    ],
+    [
+      "حدیث کے مطابق کون سے گروہ میں چاروں حرمت والے مہینے ہیں؟",
+      "رمضان، صفر، رجب اور شوال",
+      "محرم، رمضان، شوال اور صفر",
+      "ذوالقعدہ، ذوالحجہ، محرم اور رجب",
+      "صحیح بخاری ۳۱۹۷ میں ذوالقعدہ، ذوالحجہ اور محرم کو مسلسل اور رجب کو الگ نام سے بیان کیا گیا ہے۔"
+    ],
+    [
+      "باقی تین مسلسل حرمت والے مہینوں سے الگ کون سا مہینہ آتا ہے؟",
+      "ذوالحجہ",
+      "رجب",
+      "ذوالقعدہ",
+      "صحیح بخاری ۳۱۹۷ میں رجب کا الگ ذکر ہے۔ تقویم میں یہ جمادی الثانی اور شعبان کے درمیان ہے۔"
+    ],
+    [
+      "مہینوں کی ترتیب میں رمضان کا نمبر کیا ہے؟",
+      "نواں",
+      "ساتواں",
+      "بارہواں",
+      "رمضان نواں مہینہ ہے اور شعبان و شوال کے بیچ ہے۔ فہرست میں تینوں نام ساتھ دیکھیں تاکہ نمبر کے ساتھ آس پاس کے نام بھی یاد رہیں۔"
+    ],
+    [
+      "قرآن ۲:۱۸۵ میں روزے کے سلسلے میں کس مہینے کا نام ہے؟",
+      "صفر",
+      "رجب",
+      "رمضان",
+      "آیت میں رمضان کا نام اور روزے کی ہدایات آئی ہیں۔ رمضان کو قرآن نازل ہونے کا مہینہ بھی بتایا گیا ہے۔"
+    ],
+    [
+      "رمضان کے بعد چھ روزوں کی حدیث میں کس مہینے کا نام ہے؟",
+      "شعبان",
+      "شوال",
+      "محرم",
+      "صحیح مسلم ۱۱۶۴ اے میں رمضان کے بعد شوال کے چھ دنوں کا ذکر ہے۔ شوال ترتیب میں رمضان کے فوراً بعد ہے۔"
+    ],
+    [
+      "ذوالحجہ سے بالکل پہلے کون سا مہینہ ہے؟",
+      "ذوالقعدہ",
+      "ربیع الاول",
+      "صفر",
+      "ذوالقعدہ گیارھواں اور ذوالحجہ بارھواں مہینہ ہے۔ دونوں ساتھ ساتھ آتے ہیں اور حرمت والے مہینوں میں شامل ہیں۔"
+    ],
+    [
+      "قرآن ۲:۱۸۹ میں نئے چاند سے کس چیز کا وقت معلوم ہونے کا ذکر ہے؟",
+      "نماز کی سمت کا",
+      "اسکول کے دن کی ابتدا کا",
+      "لوگوں کے اوقات اور حج کا",
+      "آیت بتاتی ہے کہ نئے چاند لوگوں کے اوقات اور حج کی پہچان بتاتے ہیں۔ یوں آسمان میں نظر آنے والی صورت اور تقویم کا تعلق واضح ہوتا ہے۔"
+    ],
+    [
+      "قمری تقویم میں ایک مہینہ کتنے دن کا ہو سکتا ہے؟",
+      "۲۸ یا ۳۱",
+      "۲۹ یا ۳۰",
+      "ہمیشہ ۳۱",
+      "قمری مہینہ ۲۹ یا ۳۰ دن کا ہو سکتا ہے۔ اس لیے خاندان اپنے علاقے میں رمضان یا عید کی ابتدا کے لیے اعلان دیکھتے ہیں۔"
+    ]
+  ],
+  "hi": [
+    [
+      "इस्लामी कैलेंडर में कितने महीने होते हैं?",
+      "बारह",
+      "दस",
+      "चौदह",
+      "क़ुरआन 9:36 में महीनों की संख्या बारह है और उनमें चार हुरमत वाले हैं। एक साल में पूरे बारह महीने क्रम से आते हैं।"
+    ],
+    [
+      "इस्लामी कैलेंडर किस चक्र से चलता है?",
+      "स्कूल की अवधि",
+      "सिर्फ़ मौसम",
+      "चाँद का चक्र",
+      "इस्लामी कैलेंडर में चाँद के महीने हैं। चाँद की बदलती शक्ल से यह समझने में मदद मिलती है कि वही इस्लामी महीना तारीख़ों के आम कैलेंडर में अलग अलग मौसम में कैसे आता है।"
+    ],
+    [
+      "इस्लामी साल का पहला महीना कौन सा है?",
+      "रमज़ान",
+      "मुहर्रम",
+      "शव्वाल",
+      "क्रम मुहर्रम से शुरू होता है। एक हिजरी साल के ज़ुल हिज्जा के बाद अगले साल का मुहर्रम आता है।"
+    ],
+    [
+      "मुहर्रम के ठीक बाद कौन सा महीना है?",
+      "सफ़र",
+      "रजब",
+      "शाबान",
+      "सफ़र दूसरा महीना है। क्रम के शुरू में मुहर्रम और सफ़र को साथ देखकर दोनों याद रख सकते हैं।"
+    ],
+    [
+      "रमज़ान के ठीक पहले कौन सा महीना आता है?",
+      "शव्वाल",
+      "रजब",
+      "शाबान",
+      "शाबान आठवाँ है और रमज़ान नौवाँ। इस क्रम से रमज़ान की तैयारी और शाबान के अंत में ख़बर देखने की बात समझ आती है।"
+    ],
+    [
+      "रमज़ान ख़त्म होने के बाद कौन सा महीना शुरू होता है?",
+      "शव्वाल",
+      "सफ़र",
+      "मुहर्रम",
+      "शव्वाल दसवाँ महीना है और रमज़ान के बाद शुरू होता है। शव्वाल का पहला दिन ईदुल फ़ित्र है।"
+    ],
+    [
+      "इस्लामी साल का आख़िरी महीना कौन सा है?",
+      "ज़ुल क़ादा",
+      "ज़ुल हिज्जा",
+      "रजब",
+      "ज़ुल हिज्जा बारहवाँ महीना है। ज़ुल क़ादा उससे पहले आता है। इसके बाद अगले साल के लिए मुहर्रम लौट आता है।"
+    ],
+    [
+      "किस समूह में हदीस में बताए गए चारों हुरमत वाले महीने हैं?",
+      "रमज़ान, सफ़र, रजब और शव्वाल",
+      "मुहर्रम, रमज़ान, शव्वाल और सफ़र",
+      "ज़ुल क़ादा, ज़ुल हिज्जा, मुहर्रम और रजब",
+      "सहीह बुख़ारी 3197 में ज़ुल क़ादा, ज़ुल हिज्जा और मुहर्रम लगातार आते हैं। रजब का नाम अलग से दिया गया है।"
+    ],
+    [
+      "बाक़ी तीन लगातार हुरमत वाले महीनों से अलग कौन सा महीना आता है?",
+      "ज़ुल हिज्जा",
+      "रजब",
+      "ज़ुल क़ादा",
+      "सहीह बुख़ारी 3197 में रजब का नाम अलग से आता है। कैलेंडर में वह जुमादा अल-आख़िरा और शाबान के बीच है।"
+    ],
+    [
+      "महीनों के क्रम में रमज़ान कौन से नंबर पर है?",
+      "नौवें",
+      "सातवें",
+      "बारहवें",
+      "रमज़ान नौवाँ है और शाबान व शव्वाल के बीच आता है। सूची में तीनों को साथ देखकर पड़ोस के नामों से नंबर याद कर सकते हैं।"
+    ],
+    [
+      "रोज़े के बारे में क़ुरआन 2:185 में किस महीने का नाम है?",
+      "सफ़र",
+      "रजब",
+      "रमज़ान",
+      "आयत रमज़ान के नाम के साथ रोज़े की हिदायत देती है। रमज़ान को क़ुरआन उतारे जाने का महीना भी बताया गया है।"
+    ],
+    [
+      "रमज़ान के बाद छह रोज़ों वाली हदीस में किस महीने का नाम है?",
+      "शाबान",
+      "शव्वाल",
+      "मुहर्रम",
+      "सहीह मुस्लिम 1164ए में रमज़ान के बाद शव्वाल के छह दिनों का ज़िक्र है। शव्वाल रमज़ान के ठीक बाद आता है।"
+    ],
+    [
+      "ज़ुल हिज्जा से ठीक पहले कौन सा महीना आता है?",
+      "ज़ुल क़ादा",
+      "रबीउल अव्वल",
+      "सफ़र",
+      "ज़ुल क़ादा ग्यारहवाँ है और ज़ुल हिज्जा बारहवाँ। दोनों क्रम में साथ आते हैं और हुरमत वाले महीनों में शामिल हैं।"
+    ],
+    [
+      "क़ुरआन 2:189 नए चाँद को किसके समय का निशान बताती है?",
+      "नमाज़ की दिशा का",
+      "स्कूल शुरू होने के समय का",
+      "लोगों और हज के समय का",
+      "आयत में नए चाँद को लोगों के समय और हज की पहचान बताया गया है। इससे आसमान में दिखने वाली शक्ल और कैलेंडर का संबंध समझ आता है।"
+    ],
+    [
+      "कैलेंडर में चाँद का महीना कितने दिनों का हो सकता है?",
+      "28 या 31",
+      "29 या 30",
+      "हमेशा 31",
+      "चाँद का महीना 29 या 30 दिनों का हो सकता है। इसलिए परिवार रमज़ान या ईद की असली शुरुआत के लिए अपने समुदाय की सूचना देखते हैं।"
+    ]
+  ]
+}
