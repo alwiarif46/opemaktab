@@ -200,3 +200,31 @@
 .sadaqah-example h3 { font-size: 1.17rem; }
 
 .qunoot-part { padding-block: 10px; border-block-end: 1px solid var(--panel-border); }
+
+.tajweed-rule {
+  border-inline-start: 4px solid var(--maroon);
+}
+
+.tajweed-rule:nth-child(3n + 2) { border-inline-start-color: #356251; }
+.tajweed-rule:nth-child(3n) { border-inline-start-color: #885025; }
+
+.tajweed-rule .tajweed-example {
+  margin-block: 6px;
+  color: var(--ink);
+  font: 600 1.9rem/1.6 'Noto Naskh Arabic', serif;
+}
+
+.tajweed-rule .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-block-size: 44px;
+}
+
+.tajweed-chart .print-practice { margin-block-start: 12px; }
+.tajweed-page > p { margin-block: 16px; }
+
+@media print {
+  .printable-practice.tajweed-chart { break-inside: auto; }
+  .tajweed-rule { break-inside: avoid; }
+}
