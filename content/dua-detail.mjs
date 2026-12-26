@@ -31,6 +31,10 @@ export function duaDetailPage(language, copy, examples, pathFor, escape) {
       <button type="button" class="button print-practice" hidden>${escape(labels.print)}</button>
     </section>
     <p>${escape(labels.audio)} ${escape(copy.review)}</p>
+    ${copy.related ? `<div class="actions">${copy.related.map(([url, label]) => {
+      const href = url.startsWith('/') ? pathFor(language, url) : url;
+      return `<a class="text-link" href="${escape(href)}">${escape(label)}</a>`;
+    }).join('')}</div>` : ''}
     <script type="module" src="/assets/print-practice.mjs"></script>
   </section>`];
 }

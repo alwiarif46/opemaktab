@@ -29,6 +29,7 @@ import { girlsPrayerPage } from '../content/girls-prayer.mjs';
 import { qunootPage } from '../content/dua-qunoot.mjs';
 import { shortSurahsPage } from '../content/short-surahs.mjs';
 import { dailyDuasPage } from '../content/daily-duas.mjs';
+import { studyingDuasPage } from '../content/duas-studying.mjs';
 import { eatingDuasPage } from '../content/duas-eating.mjs';
 import { sleepingDuasPage } from '../content/duas-sleeping.mjs';
 import { ramadanPage } from '../content/ramadan-plan.mjs';
@@ -248,6 +249,7 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/learn/dua-qunoot/', ...qunootPage(language, pathFor, escape)],
     ['/learn/short-surahs/', ...shortSurahsPage(language, pathFor, escape)],
     ['/learn/duas/', ...dailyDuasPage(language, pathFor, escape)],
+    ['/learn/duas/studying/', ...studyingDuasPage(language, pathFor, escape)],
     ['/learn/duas/eating/', ...eatingDuasPage(language, pathFor, escape)],
     ['/learn/duas/sleeping/', ...sleepingDuasPage(language, pathFor, escape)],
     ['/learn/ramadan/', ...ramadanPage(language, pathFor, escape)],
