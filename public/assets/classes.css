@@ -249,3 +249,16 @@
   .alphabet-letters { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .alphabet-letters div { break-inside: avoid; }
 }
+
+.pillars-group + .pillars-group { margin-block-start: 24px; }
+.pillar-card dl { margin-block: 10px 0; }
+.pillar-card dt { font-weight: 700; }
+.pillar-card dd { margin: 0 0 10px; }
+.pillar-card dd:last-child { margin-block-end: 0; }
+.pillars-charts .print-practice { margin-block-start: 12px; }
+.pillars-page > p { margin-block: 16px; }
+
+@media print {
+  .printable-practice.pillars-charts { break-inside: auto; }
+  .pillar-card { break-inside: avoid; }
+}
