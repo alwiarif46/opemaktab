@@ -18,6 +18,7 @@ import { quizzesPage } from '../content/quizzes.mjs';
 import { blogPage } from '../content/blog.mjs';
 import { quietCorner, quietCornerPage, quietCornerPath } from '../content/blog-quiet-corner.mjs';
 import { learnPage } from '../content/learn.mjs';
+import { tajweed, tajweedPage } from '../content/tajweed-rules.mjs';
 import { sixKalimasPage } from '../content/six-kalimas.mjs';
 import { wuduPage } from '../content/wudu-steps.mjs';
 import { prayerPage } from '../content/how-to-pray.mjs';
@@ -229,6 +230,7 @@ for (const [language, copy] of Object.entries(pages)) {
     ['/donate/where-it-goes/', ...givingInformationPage(language, donationReports[language], pathFor, escape)],
     ['/donate/sadaqah-jariyah/', ...sadaqahJariyahPage(language, pathFor, escape)],
     ['/learn/', ...learnPage(language, pathFor, escape)],
+    ['/learn/tajweed-rules/', tajweed[language], tajweedPage(language, pathFor, escape)],
     ['/blog/', ...blogPage(language, pathFor, escape, [[quietCornerPath, quietCorner[language]]])],
     [quietCornerPath, ...quietCornerPage(language, pathFor, escape)],
     ['/quizzes/', ...quizzesPage(language, pathFor, escape, quizzes)],
